@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOVA OPTIMUS™ — Hardware Specifications, Servos &amp; Safety</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <rect x="7" y="11" width="26" height="14" rx="5" stroke="#E2E8F0" stroke-width="1.8"/>
+          <circle cx="15" cy="18" r="3" fill="#DC2626"/>
+          <circle cx="25" cy="18" r="3" fill="#DC2626"/>
+          <path d="M14 29H26" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">
+          <strong>ZOVA OPTIMUS</strong>
+          <span>STEM-Xpert Manual v2.9</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-item">Overview</a>
+        <a href="workspaces.html" class="nav-item">Workspaces (6)</a>
+        <a href="settings.html" class="nav-item">Settings &amp; Engineer</a>
+        <a href="hardware.html" class="nav-item active">Hardware &amp; Safety</a>
+        <a href="support.html" class="nav-item">Troubleshoot &amp; FAQ</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="search-btn" id="openSearchBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search manual...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-banner">
+      <div class="breadcrumb"><a href="index.html">Overview</a> <span>/</span> <span>Hardware &amp; Safety</span></div>
+      <h1>Hardware Architecture, Battery Care &amp; Servo Limits</h1>
+      <p>Physical subsystem reference covering ZOVA's 12.8V 30Ah LiFePO4 power pack, Dual-ESP32 &amp; ZOVA-Core V2.2 electronics, optical/ToF sensors, and 7-axis ST3215 servo boundaries.</p>
+    </div>
+
+    <div class="docs-split">
+      <!-- Sticky Sub-Navigation -->
+      <aside class="side-toc">
+        <div class="side-toc-title">On This Page</div>
+        <a href="#anatomy" class="toc-link active">Physical Build &amp; Field Views</a>
+        <a href="#battery-safety" class="toc-link">Battery &amp; Handling Safety</a>
+        <a href="#architecture" class="toc-link">Controllers, Eyes &amp; Sensors</a>
+        <a href="#servo-table" class="toc-link">7-Axis ST3215 Limits</a>
+      </aside>
+
+      <div>
+        <!-- 1. PHYSICAL BUILD & FIELD DEPLOYMENT -->
+        <article id="anatomy" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Physical Platform &amp; 9 DOF Kinematic Layout</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Fiberglass humanoid body with <strong>9 total Degrees of Freedom</strong>: 3 per arm, 1 head pan axis, and 2 differential locomotion motors.</p>
+            </div>
+            <span class="ws-tag">9 DOF Architecture</span>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div class="card">
+              <h3 style="margin-bottom:4px;font-size:0.98rem;">6 DOF Arms (3 + 3)</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);">Left &amp; Right Shoulder Rotate (<code>ID 1, 4</code>), Wrist Rotate (<code>ID 2, 5</code>), and Elbow Fold (<code>ID 3, 6</code>) driven by ST3215 serial servos.</p>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:4px;font-size:0.98rem;">1 DOF Head Yaw</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);">Head Pan axis (<code>ID 7</code>) sweeps within mechanical safe bounds (<code>1820–2275</code> ticks / ±10° shroud clearance).</p>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:4px;font-size:0.98rem;">2 DOF Wheel Locomotion</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);">Left &amp; Right differential drive DC base motors enable smooth forward/reverse translation and zero-radius turning (<code>3+3+1+2 = 9 DOF Total</code>).</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="shot-card">
+              <img src="assets/robot/zova_cutout_front.png" alt="ZOVA OPTIMUS Front Chassis Cutout" data-caption="ZOVA OPTIMUS™ Front Chassis — MAX7219 Eyes, Chest Tablet, Torso Strips &amp; Dual Arms" style="background:#f1f5f9;" />
+              <div class="shot-caption"><span>Front Chassis Studio Profile</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+            <div class="shot-card">
+              <img src="assets/robot/zova_field.jpg" alt="ZOVA OPTIMUS Outdoor Deployment" data-caption="ZOVA OPTIMUS™ Field Deployment — Smooth Floor &amp; Exhibition Pavilion Operation" />
+              <div class="shot-caption"><span>Field Deployment View</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. BATTERY & HANDLING SAFETY -->
+        <article id="battery-safety" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>LiFePO4 Battery Charging &amp; Mechanical Safety</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Essential daily operating rules to protect internal wiring harnesses, serial servos, and battery longevity.</p>
+            </div>
+            <span class="ws-tag">12.8V 30Ah LiFePO4</span>
+          </div>
+
+          <div class="callout danger">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div>
+              <h4>Never Lift ZOVA by the Arms, Hands, Wrist Joints, or Head</h4>
+              <p>Only move the robot by pushing gently at the waist / lower torso pedestal or lifting strictly from underneath the solid base rim. Never drive over wet puddles, deep cables, stairs, or carpet thresholds taller than 1 cm.</p>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:16px;">
+            <div class="card">
+              <h3 style="margin-bottom:6px;font-size:0.98rem;">3–4h Charge → 6–8h Runtime</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);"><code>12.8V 30,000mAh (384Wh)</code> 4S5P LiFePO4 pack with <code>50A BMS</code>. Charge via external <code>14.6V 5A XT60</code> port.</p>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:6px;font-size:0.98rem;">Optocoupler Charge Sense</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);"><code>PC817</code> sensing detects charger insertion cleanly; always unplug XT60 charger before driving mobile wheels.</p>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:6px;font-size:0.98rem;">Independent Chest Tablet Power</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);">The chest tablet runs independently of the chassis rocker switch. Hold its top/side power button manually if drained, then turn on rear main power and verify green Board 1 &amp; Board 2 dots.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. ELECTRONICS ARCHITECTURE -->
+        <article id="architecture" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Dual-ESP32 &amp; ZOVA-Core V2.2 Control Stack</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Split deterministic hardware control keeps wheel watchdogs, 1 Mbaud servos, and 50Hz eye animations rock-solid.</p>
+            </div>
+            <span class="ws-tag">Firmware v2.2.0</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subsystem</th>
+                  <th>Interface &amp; Bus</th>
+                  <th>Core Specs</th>
+                  <th>Role in ZOVA OS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Board 1 / Core Controller</strong></td>
+                  <td>USB-CDC <code>921,600 baud</code> to Tablet</td>
+                  <td>ESP32 / ESP32-S3 WROOM-1</td>
+                  <td>Relays Android commands to ST3215 arms, SPI eyes, and sensors.</td>
+                </tr>
+                <tr>
+                  <td><strong>Board 2 / Drive Base</strong></td>
+                  <td>UART1 <code>1 Mbaud</code> relay</td>
+                  <td>SmartElex 13D / L298N H-Bridge</td>
+                  <td>1 kHz PWM differential wheel control with <code>500ms</code> safety timeout.</td>
+                </tr>
+                <tr>
+                  <td><strong>MAX7219 Eye Visor</strong></td>
+                  <td>Hardware SPI (<code>50Hz</code> refresh)</td>
+                  <td>Dual 8×32 LED Red Matrix</td>
+                  <td>Renders 10 facial expressions plus autonomous blink intervals.</td>
+                </tr>
+                <tr>
+                  <td><strong>Proximity Sensors</strong></td>
+                  <td>I2C 400kHz + 5V→3.3V Echo</td>
+                  <td><code>VL53L0X</code> (3–200cm) + <code>HC-SR04</code> (2–400cm)</td>
+                  <td>Auto-approach visitor detection, handshake gating, and obstacle guard.</td>
+                </tr>
+                <tr>
+                  <td><strong>Power Regulation</strong></td>
+                  <td>Buck 5V @ 5A + AMS1117 3.3V</td>
+                  <td>10.0V–14.6V DC rail input</td>
+                  <td>Powers tablet USB-C charging, WS2812B chassis glow strips, and logic.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 4. ST3215 SERVO BOUNDARY TABLE -->
+        <article id="servo-table" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>7-Axis ST3215 Serial Bus Servo Limits</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Feetech ST3215 19.5 kg·cm @ 7.4V half-duplex 1 Mbaud servos with 12-bit contactless magnetic encoders (0–4095 ticks, Center = <code>2048</code> / 180°).</p>
+            </div>
+            <span class="ws-tag">SCS 1 Mbaud Bus</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Servo ID</th>
+                  <th>Joint Name</th>
+                  <th>Center Pos</th>
+                  <th>Safe Min</th>
+                  <th>Safe Max</th>
+                  <th>Angle Range</th>
+                  <th>Motion Function</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ID 1</code></td>
+                  <td>Left Shoulder Rotate</td>
+                  <td><code>2048</code></td>
+                  <td><code>1500</code></td>
+                  <td><code>2600</code></td>
+                  <td>131.8° → 228.5°</td>
+                  <td>Arm elevation &amp; forward swing</td>
+                </tr>
+                <tr>
+                  <td><code>ID 2</code></td>
+                  <td>Left Wrist Rotate</td>
+                  <td><code>2048</code></td>
+                  <td><code>1200</code></td>
+                  <td><code>2900</code></td>
+                  <td>105.4° → 254.8°</td>
+                  <td>Hand pronation &amp; supination</td>
+                </tr>
+                <tr>
+                  <td><code>ID 3</code></td>
+                  <td>Left Elbow Fold</td>
+                  <td><code>2048</code></td>
+                  <td><code>1400</code></td>
+                  <td><code>2700</code></td>
+                  <td>123.0° → 237.3°</td>
+                  <td>Forearm flex &amp; extension</td>
+                </tr>
+                <tr>
+                  <td><code>ID 4</code></td>
+                  <td>Right Shoulder Rotate</td>
+                  <td><code>2048</code></td>
+                  <td><code>1500</code></td>
+                  <td><code>2600</code></td>
+                  <td>131.8° → 228.5°</td>
+                  <td>Arm elevation &amp; forward swing</td>
+                </tr>
+                <tr>
+                  <td><code>ID 5</code></td>
+                  <td>Right Wrist Rotate</td>
+                  <td><code>2048</code></td>
+                  <td><code>1200</code></td>
+                  <td><code>2900</code></td>
+                  <td>105.4° → 254.8°</td>
+                  <td>Hand pronation &amp; supination</td>
+                </tr>
+                <tr>
+                  <td><code>ID 6</code></td>
+                  <td>Right Elbow Fold</td>
+                  <td><code>2048</code></td>
+                  <td><code>1400</code></td>
+                  <td><code>2700</code></td>
+                  <td>123.0° → 237.3°</td>
+                  <td>Forearm flex &amp; extension</td>
+                </tr>
+                <tr>
+                  <td><code>ID 7</code></td>
+                  <td>Head Yaw Pan</td>
+                  <td><code>2048</code></td>
+                  <td><code>1820</code></td>
+                  <td><code>2275</code></td>
+                  <td>80.0° → 100.0° (±10°)</td>
+                  <td>Horizontal head pan within safe shroud stop</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>STEM-Xpert • Techgenius Robotics and Technology Ventures LLP</strong> — ZOVA OPTIMUS™ Hardware &amp; Safety</div>
+      <div style="display:flex;gap:14px;">
+        <a href="settings.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">← Settings &amp; Engineer</a>
+        <a href="support.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">Next: Troubleshoot &amp; FAQ →</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Expanded View" />
+    <div class="lightbox-bar">
+      <button class="btn-secondary" id="lbPrev" type="button" style="padding:6px 12px;font-size:0.8rem;">← Prev</button>
+      <span id="lightboxCaption">Screen</span>
+      <button class="btn-secondary" id="lbNext" type="button" style="padding:6px 12px;font-size:0.8rem;">Next →</button>
+    </div>
+  </div>
+
+  <div class="search-modal" id="searchModal">
+    <div class="search-box">
+      <div class="search-input-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search modes, settings, hardware specs, FAQ..." autocomplete="off" />
+        <button class="btn-secondary" id="closeSearchBtn" type="button" style="padding:4px 10px;font-size:0.75rem;">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

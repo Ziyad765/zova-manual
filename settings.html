@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOVA OPTIMUS™ — Settings, Diagnostics &amp; Engineer Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <rect x="7" y="11" width="26" height="14" rx="5" stroke="#E2E8F0" stroke-width="1.8"/>
+          <circle cx="15" cy="18" r="3" fill="#DC2626"/>
+          <circle cx="25" cy="18" r="3" fill="#DC2626"/>
+          <path d="M14 29H26" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">
+          <strong>ZOVA OPTIMUS</strong>
+          <span>STEM-Xpert Manual v2.9</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-item">Overview</a>
+        <a href="workspaces.html" class="nav-item">Workspaces (6)</a>
+        <a href="settings.html" class="nav-item active">Settings &amp; Engineer</a>
+        <a href="hardware.html" class="nav-item">Hardware &amp; Safety</a>
+        <a href="support.html" class="nav-item">Troubleshoot &amp; FAQ</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="search-btn" id="openSearchBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search manual...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-banner">
+      <div class="breadcrumb"><a href="index.html">Overview</a> <span>/</span> <span>Settings &amp; Engineer</span></div>
+      <h1>Settings, Service Diagnostics &amp; Engineer Mode</h1>
+      <p>Configure active spoken languages, test live servos and LED eyes in the Tools HUD, manage facial recognition, and unlock PIN-protected Offline AI &amp; Kiosk controls.</p>
+    </div>
+
+    <div class="docs-split">
+      <!-- Sticky Sub-Navigation -->
+      <aside class="side-toc">
+        <div class="side-toc-title">On This Page</div>
+        <a href="#safety-bar" class="toc-link active">Safety Bar &amp; Screensaver</a>
+        <a href="#tools-hud" class="toc-link">Service Diagnostics (Tools)</a>
+        <a href="#api-setup" class="toc-link">API Connection Setup</a>
+        <a href="#languages" class="toc-link">22 Active Languages</a>
+        <a href="#engineer-mode" class="toc-link">Engineer Mode (PIN 1234)</a>
+        <a href="#remote-console" class="toc-link">Wi-Fi Remote Console</a>
+      </aside>
+
+      <div>
+        <!-- 1. SAFETY BAR & SCREENSAVER -->
+        <article id="safety-bar" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Bottom Safety Bar &amp; Standby Screensaver</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Persistent safety controls anchored along the bottom edge of the Master Dashboard for instant physical intervention.</p>
+            </div>
+            <span class="ws-tag">HomeDashboardFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>Free Teach (Torque Release)</strong>
+                  <p>Disables holding torque across all 7 arm &amp; neck servos so technicians can gently pose ZOVA's hands into neutral or recorded positions without gear strain.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Center All (2048 Neutral)</strong>
+                  <p>Immediately commands joints <code>ID 1–7</code> back to their calibrated neutral center tick (<code>2048</code>) at a controlled speed.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Emergency Stop (Red Override)</strong>
+                  <p>Immediately halts wheel motors, cancels running choreography playback, and clears buffered serial commands on both ESP32 boards.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">4</div>
+                <div>
+                  <strong>Standby Screensaver Loop</strong>
+                  <p>Launches the full-screen branded idle display between event sessions. Touch anywhere on the chest tablet to wake instantly back to the workspace.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="shot-card">
+              <img src="assets/screenshots/09_screensaver.png" alt="ZOVA Standby Screensaver Display" data-caption="Standby Screensaver — Full-Screen Branded Display (Tap Anywhere to Wake)" />
+              <div class="shot-caption"><span>Standby Screensaver View</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. SERVICE DIAGNOSTICS (TOOLS) -->
+        <article id="tools-hud" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Hardware Service Mode &amp; Diagnostics (Tools)</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Live hardware verification console accessible from the Dashboard <code>Tools</code> dock button before going live on stage.</p>
+            </div>
+            <span class="ws-tag">RobotToolsFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>Live ST3215 Servo Readout (S1–S7)</strong>
+                  <p>Polls real-time raw magnetic encoder ticks (<code>0–4095</code>) for all 7 bus joints. Verify every joint reports valid telemetry and stays near <code>2048</code> when centered.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>8 LED Eye Matrix Expression Tests</strong>
+                  <p>Trigger <code>Normal</code>, <code>Happy</code>, <code>Sad</code>, <code>Wink</code>, <code>Heart</code>, <code>Angry</code>, <code>Surprised</code>, and <code>Sleep</code> patterns directly to the <code>MAX7219</code> 8×32 dual-eye visor.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Safe Wheel Motor Pulse Verification</strong>
+                  <p>Test <code>Forward</code>, <code>Reverse</code>, <code>Left</code>, <code>Right</code>, and <code>Stop</code> with short, bounded pulses governed by the <code>500ms</code> firmware watchdog.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="shot-card">
+              <img src="assets/screenshots/08_tools_diagnostics.png" alt="Robot Tools Diagnostics Screen" data-caption="Hardware Service Diagnostics — Live S1-S7 Servo Ticks, Eye Matrix &amp; Motor Tests" />
+              <div class="shot-caption"><span>Tools &amp; Live Servo HUD</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2B. GEMINI API CONNECTION & VERIFICATION SETUP -->
+        <article id="api-setup" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Gemini Cloud API Setup &amp; Verification</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">End-to-end guide to generating a new Google Gemini API key from Google AI Studio, pasting it into ZOVA Settings, and verifying live cloud connectivity.</p>
+            </div>
+            <span class="ws-tag">GeminiApiConfig</span>
+          </div>
+
+          <h3 style="font-size:1.02rem;font-weight:700;margin-bottom:12px;color:var(--text-primary);">Part A — Generate a New API Key on Google AI Studio</h3>
+          <div class="shot-card" style="margin-bottom:20px;cursor:default;">
+            <video controls playsinline preload="metadata" poster="assets/api_guide/01_aistudio_welcome.png" style="width:100%;display:block;border-bottom:1px solid var(--border);background:#0f172a;max-height:460px;object-fit:contain;">
+              <source src="assets/api_guide/gemini_api_setup.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video playback.
+            </video>
+            <div class="shot-caption" style="cursor:default;">
+              <span>Video Walkthrough — Creating &amp; Copying Your Gemini API Key in Google AI Studio (1:47)</span>
+              <span class="zoom-pill">HD Video Guide</span>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:22px;">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>Open Google AI Studio &amp; Sign In</strong>
+                  <p>Visit <code>https://aistudio.google.com</code> in Chrome, click <strong>Get started</strong>, and sign in with your Google account.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Open API Keys → Click "Create API key"</strong>
+                  <p>From the left sidebar select <strong>API Keys</strong> (<code>aistudio.google.com/api-keys</code>), then click <strong>Create API key</strong> in the top-right corner.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Name Key &amp; Create/Select a Project</strong>
+                  <p>Type a descriptive label (for example <code>zova api</code>), select or create a Google Cloud project (e.g., <code>zova</code>), and click <strong>Create key</strong>.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">4</div>
+                <div>
+                  <strong>Copy Key &amp; Check Billing Tier</strong>
+                  <p>In the <strong>API key details</strong> popup, click <strong>Copy key</strong>. For continuous expo events requiring higher rate limits beyond the free tier, click <strong>Set up billing</strong> on the API Keys table (UPI/card supported).</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="grid-2" style="gap:12px;align-content:start;">
+              <div class="shot-card">
+                <img src="assets/api_guide/01_aistudio_welcome.png" alt="Google AI Studio Welcome Page" data-caption="Step 1 — Open aistudio.google.com and click Get started" />
+                <div class="shot-caption"><span>1. AI Studio Sign-In</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+              <div class="shot-card">
+                <img src="assets/api_guide/02_aistudio_apikeys.png" alt="Google AI Studio API Keys Page" data-caption="Step 2 — Navigate to API Keys &amp; click Create API key" />
+                <div class="shot-caption"><span>2. API Keys Panel</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+              <div class="shot-card">
+                <img src="assets/api_guide/03_create_key_modal.png" alt="Create a New Gemini API Key Modal" data-caption="Step 3 — Name the key (e.g. zova api), select project &amp; click Create key" />
+                <div class="shot-caption"><span>3. Create Project &amp; Key</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+              <div class="shot-card">
+                <img src="assets/api_guide/04_copy_api_key.png" alt="Copy Gemini API Key Modal" data-caption="Step 4 — Click Copy key in API key details (Never share raw secret keys publicly)" />
+                <div class="shot-caption"><span>4. Copy Secret Key</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.02rem;font-weight:700;margin-bottom:12px;color:var(--text-primary);">Part B — Add, Test &amp; Verify the API Key inside ZOVA Tablet</h3>
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>Open Settings → AI Intelligence &amp; Brain</strong>
+                  <p>Tap <strong>Settings</strong> on the bottom dock and scroll to <strong>AI Intelligence &amp; Brain</strong>. Confirm <code>100% Offline AI Mode</code> is switched <strong>OFF</strong> and tablet Wi-Fi is connected.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Paste Key &amp; Tap "TEST &amp; SAVE KEY"</strong>
+                  <p>Paste your key (<code>AQ...</code> or <code>AIza...</code>) into the <strong>Google Gemini Cloud API (Production Key)</strong> field, then tap the blue <code>TEST &amp; SAVE KEY</code> button.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Verify Green Confirmation Status</strong>
+                  <p>ZOVA pings Google's endpoint (<code>gemini-flash-latest</code>). Look for <code>Key Configured (xxxx...xxxx) — Active: gemini-flash-latest</code> in green below the button. If HTTP 400/403 error appears, re-copy the full key without trailing spaces or confirm billing/quota.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">4</div>
+                <div>
+                  <strong>Switch Model, Token Tracker &amp; Save</strong>
+                  <p>Pick <code>FLASH LATEST</code> (best quality) or <code>FLASH-LITE LATEST</code> (fastest expo latency), inspect usage in <code>TOKEN TRACKER</code>, or use <code>Manage Custom Providers</code> (Engineer only) for Groq / NVIDIA / Mistral backups. Finally tap <strong>SAVE &amp; APPLY SETTINGS</strong>.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="shot-card">
+              <img src="assets/screenshots/10f_settings_gemini_api.png" alt="ZOVA Tablet Gemini Cloud API Settings Screen" data-caption="ZOVA Tablet Settings — Paste Gemini API Key, tap TEST &amp; SAVE KEY, verify green Active badge &amp; choose Flash/Flash-Lite" />
+              <div class="shot-caption"><span>ZOVA API Setup &amp; Live Verification</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 22 ACTIVE LANGUAGES -->
+        <article id="languages" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>22 Active Languages &amp; Voice Configuration</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Enable any regional or global language checkbox in Settings to surface it immediately across the Dashboard and all 6 AI workspaces.</p>
+            </div>
+            <span class="ws-tag">Multi-Language System</span>
+          </div>
+
+          <p style="color:var(--text-secondary);font-size:0.93rem;">Clicking any language below previews its native greeting phrase, Android speech recognition locale, and AI routing tag. Once ticked in robot Settings, Companion chat, Smart Receptionist, AI Teacher lessons, and Event Helper automatically respond and speak in the chosen language.</p>
+
+          <div class="lang-grid" id="langGrid"></div>
+
+          <div class="lang-preview">
+            <div>
+              <div style="font-size:0.74rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Selected Greeting Sample</div>
+              <strong id="langGreetingSample" style="font-size:1.05rem;color:var(--text-primary);">Hello! I am Zova. How can I assist you today?</strong>
+            </div>
+            <code id="langTechMeta">Code: en | Locale: en-IN | Wake: "Hey Zova"</code>
+          </div>
+
+          <div class="ws-body-grid" style="margin-top:24px;">
+            <div class="shot-card">
+              <img src="assets/screenshots/10a_settings_top.png" alt="Settings Branding and General Preferences" data-caption="Settings Top — Organization Branding, Wake Word &amp; System Preferences" />
+              <div class="shot-caption"><span>Branding &amp; General Settings</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+            <div class="shot-card">
+              <img src="assets/screenshots/10b_settings_languages_voice.png" alt="22 Language Checkboxes and Voice Settings" data-caption="Language Selector — Enable 22 Indian &amp; Global Languages Across All Workspaces" />
+              <div class="shot-caption"><span>22-Language &amp; Audio Routing</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. ENGINEER MODE & VISION FACE RECOGNITION -->
+        <article id="engineer-mode" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Engineer Mode (PIN 1234), Face Enrollment &amp; Offline AI</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Protected technician tools for registering VIP faces, downloading offline GGUF LLMs, managing API keys, and controlling Kiosk Lockdown.</p>
+            </div>
+            <span class="ws-tag">PIN: 1234</span>
+          </div>
+
+          <div class="callout info">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div>
+              <h4>How to Unlock Engineer Mode &amp; Kiosk Exit</h4>
+              <p>Inside <strong>Settings</strong>, tap the Settings header <strong>5 times</strong> (or press the <strong>Unlock Engineer</strong> button) and enter default PIN <code>1234</code>. To leave the robot app back to the Android home screen at any time, long-press the top HUD title <code>ZOVA OPTIMUS</code> on the Dashboard and enter <code>1234</code>.</p>
+            </div>
+          </div>
+
+          <ul class="step-list" style="margin-bottom:22px;">
+            <li>
+              <div class="step-idx">1</div>
+              <div>
+                <strong>Face Enrollment &amp; Vision Recognition</strong>
+                <p>Register staff, teachers, or VIP guests directly from the chest camera so Smart Receptionist and Companion greet recognized visitors personally by name and title.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-idx">2</div>
+              <div>
+                <strong>Offline AI Models Studio (GGUF Local Engine)</strong>
+                <p>Download and activate quantized on-device models (such as <code>Qwen2.5</code> or <code>Sarvam</code> GGUF builds) inside the chest tablet so ZOVA keeps answering even without exhibition Wi-Fi.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-idx">3</div>
+              <div>
+                <strong>Kiosk Brain Mode &amp; Launcher Pinning</strong>
+                <p>Enable <code>Kiosk Brain Mode</code> to lock guests inside ZOVA OS, use <code>Set Home Launcher</code> for auto-boot at power-on, or use <code>Temp Exit</code> during Android OS maintenance.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="grid-3">
+            <div class="shot-card">
+              <img src="assets/screenshots/10c_settings_vision_face.png" alt="Settings Vision and Face Registration" data-caption="Vision &amp; Face Registration — Enroll Recognized VIPs &amp; Adjust Detection Thresholds" />
+              <div class="shot-caption"><span>Face Enrollment &amp; Vision</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+            <div class="shot-card">
+              <img src="assets/screenshots/10d_settings_lower.png" alt="Settings API Keys and Offline Model Controls" data-caption="AI Engine &amp; Cloud Keys — Switch Between Gemini Cloud &amp; Local Offline GGUF" />
+              <div class="shot-caption"><span>Cloud API &amp; AI Routing</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+            <div class="shot-card">
+              <img src="assets/screenshots/10e_settings_engineer_bottom.png" alt="Engineer Mode Kiosk and Offline GGUF Studio" data-caption="Engineer Section — Offline Models Studio, Kiosk Lockdown &amp; Hardware Calibration" />
+              <div class="shot-caption"><span>Engineer &amp; Kiosk Controls</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. WI-FI REMOTE CONSOLE -->
+        <article id="remote-console" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Browser Remote Control Console (Port 8080 / 8443)</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Zero-install web interface hosted directly inside ZOVA's chest tablet for behind-the-scenes stage operation.</p>
+            </div>
+            <span class="ws-tag">RemoteControlServer</span>
+          </div>
+
+          <ul class="step-list">
+            <li>
+              <div class="step-idx">1</div>
+              <div>
+                <strong>Connect to the Local Address</strong>
+                <p>Ensure your laptop or smartphone shares the same Wi-Fi hotspot as ZOVA. Open the Command Hub (Workspace 6) or check the header URL: <code>http://&lt;tablet-ip&gt;:8080</code> (or <code>https://&lt;tablet-ip&gt;:8443</code>).</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-idx">2</div>
+              <div>
+                <strong>Real-Time Speech, Gestures &amp; Drive Overrides</strong>
+                <p>Type live announcements for ZOVA to speak, trigger any recorded custom choreography or eye expression, drive the omni base remotely, or assert an immediate Emergency Stop from backstage.</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>STEM-Xpert • Techgenius Robotics and Technology Ventures LLP</strong> — ZOVA OPTIMUS™ Settings &amp; Engineer Guide</div>
+      <div style="display:flex;gap:14px;">
+        <a href="workspaces.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">← Workspaces (6)</a>
+        <a href="hardware.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">Next: Hardware &amp; Safety →</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Expanded View" />
+    <div class="lightbox-bar">
+      <button class="btn-secondary" id="lbPrev" type="button" style="padding:6px 12px;font-size:0.8rem;">← Prev</button>
+      <span id="lightboxCaption">Screen</span>
+      <button class="btn-secondary" id="lbNext" type="button" style="padding:6px 12px;font-size:0.8rem;">Next →</button>
+    </div>
+  </div>
+
+  <div class="search-modal" id="searchModal">
+    <div class="search-box">
+      <div class="search-input-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search modes, settings, hardware specs, FAQ..." autocomplete="off" />
+        <button class="btn-secondary" id="closeSearchBtn" type="button" style="padding:4px 10px;font-size:0.75rem;">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

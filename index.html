@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOVA OPTIMUS™ — Operation Manual &amp; Feature Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <!-- Custom STEM-Xpert / ZOVA Geometric Vector Emblem -->
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <rect x="7" y="11" width="26" height="14" rx="5" stroke="#E2E8F0" stroke-width="1.8"/>
+          <circle cx="15" cy="18" r="3" fill="#DC2626"/>
+          <circle cx="25" cy="18" r="3" fill="#DC2626"/>
+          <path d="M14 29H26" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">
+          <strong>ZOVA OPTIMUS</strong>
+          <span>STEM-Xpert Manual v2.9</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-item active">Overview</a>
+        <a href="workspaces.html" class="nav-item">Workspaces (6)</a>
+        <a href="settings.html" class="nav-item">Settings &amp; Engineer</a>
+        <a href="hardware.html" class="nav-item">Hardware &amp; Safety</a>
+        <a href="support.html" class="nav-item">Troubleshoot &amp; FAQ</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="search-btn" id="openSearchBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search manual...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Clean Hero with Real ZOVA Studio Cutout + Interactive Hardware Hotspots -->
+    <section class="hero-section" id="hero-anatomy">
+      <div>
+        <div class="hero-badge">STEM-Xpert Compact Humanoid Platform • Software v2.9</div>
+        <h1 class="hero-h1">Meet ZOVA OPTIMUS. Built to Greet, Teach, Host &amp; Assist.</h1>
+        <p class="hero-lead">
+          An intuitive guide for operators, educators, and event coordinators. Start up the robot in three minutes,
+          explore what each of the six autonomous workspaces can do, or dive straight into technical configuration.
+        </p>
+
+        <div class="hero-metrics">
+          <div class="metric-item"><strong>6 Modes</strong><span>Role Workspaces</span></div>
+          <div class="metric-item"><strong>22 Langs</strong><span>Speech &amp; AI</span></div>
+          <div class="metric-item"><strong>9 DOF</strong><span>Arms, Head &amp; Base</span></div>
+          <div class="metric-item"><strong>6–8 Hrs</strong><span>LiFePO4 Run</span></div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#quickstart" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            3-Minute Startup
+          </a>
+          <a href="workspaces.html" class="btn-secondary">Explore All 6 Workspaces →</a>
+        </div>
+      </div>
+
+      <!-- Real Studio Cutout Angle Switcher (Clean Photo without Pin Clutter) -->
+      <div class="robot-showcase">
+        <div class="showcase-toolbar">
+          <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">ZOVA OPTIMUS™ Hardware Profile</span>
+          <div class="angle-switch">
+            <button type="button" class="angle-btn active" data-img="assets/robot/zova_cutout_hero.png">3/4 View</button>
+            <button type="button" class="angle-btn" data-img="assets/robot/zova_cutout_front.png">Front View</button>
+          </div>
+        </div>
+
+        <div class="robot-photo-stage">
+          <img id="robotShowcaseImg" src="assets/robot/zova_cutout_hero.png" alt="ZOVA OPTIMUS Humanoid Robot" />
+        </div>
+
+        <div class="hotspot-info-bar">
+          <strong>9 DOF Articulated Humanoid Architecture</strong>
+          <span>3-DOF Left Arm + 3-DOF Right Arm + 1-DOF Head Pan + 2-Motor Differential Drive Base • Chest Android Console &amp; Dual MAX7219 LED Eyes.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: 3-Minute Quick Start -->
+    <section id="quickstart" class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">Step 01 — Daily Startup</div>
+        <h2>Power Up &amp; Operate in 3 Minutes</h2>
+        <p>Follow these exact three steps in order whenever starting ZOVA at a lobby, classroom, or exhibition booth.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+          </div>
+          <h3>1. Power On Chest Tablet First</h3>
+          <p>The chest tablet runs independently. If it switched off or drained, hold its physical power button manually until ZOVA OS loads, then confirm Wi-Fi (or Offline AI) &amp; chest speaker link.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          </div>
+          <h3>2. Switch Main Robot Power ON</h3>
+          <p>Flip the main rocker switch on the rear lower chassis ON. The 12.8V LiFePO4 battery powers the MAX7219 eye visor, torso strips, 7 servos, and wheel drive base.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box emerald">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>3. Verify Green Board Dots</h3>
+          <p>Check the top-right Dashboard header: both <strong>Board 1</strong> (Servos/Eyes) and <strong>Board 2</strong> (Motors) should glow green with <code>SYSTEM ONLINE</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Master Dashboard At-a-Glance -->
+    <section id="dashboard" class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">Home Launcher</div>
+        <h2>The Master Dashboard at First Look</h2>
+        <p>Every capability launches cleanly from one screen. Tap a language pill at the top or pick one of the six role cards below.</p>
+      </div>
+
+      <div class="grid-2" style="align-items:center;">
+        <div class="shot-card">
+          <img src="assets/screenshots/01_dashboard.png" alt="ZOVA OPTIMUS Master Dashboard" data-caption="Master Dashboard — Language Bar, Hardware Dots, 6 Role Tiles &amp; Safety Bar" />
+          <div class="shot-caption">
+            <span>ZOVA OPTIMUS OS Master Dashboard</span>
+            <span class="zoom-pill">Click to Zoom</span>
+          </div>
+        </div>
+
+        <ul class="step-list">
+          <li>
+            <div class="step-idx">1</div>
+            <div>
+              <strong>Status Header &amp; Kiosk Exit</strong>
+              <p>Shows active status and Board 1 / Board 2 USB links. Long-press <code>ZOVA OPTIMUS</code> to enter Engineer PIN (<code>1234</code>) and unlock Android.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-idx">2</div>
+            <div>
+              <strong>Dynamic System Language Bar</strong>
+              <p>Displays whichever languages you enabled in Settings (out of 22). Switching pills immediately updates UI text, speech recognition, and voice output.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-idx">3</div>
+            <div>
+              <strong>Six Specialized Role Tiles</strong>
+              <p>Tap any tile to dedicate ZOVA as a Receptionist, Classroom Teacher, Companion, Event Host, Vision Sensor, or Manual Controller.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-idx">4</div>
+            <div>
+              <strong>Permanent Bottom Safety Bar</strong>
+              <p>Instant one-tap access to <code>TOOLS</code>, <code>FREE TEACH</code>, <code>CENTER ALL</code>, <code>EMERGENCY STOP</code>, <code>SCREENSAVER</code>, and <code>SETTINGS</code>.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section: What ZOVA Can Do (Clean Feature Cards Linking to workspaces.html) -->
+    <section id="capabilities" class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">6 Core Capabilities</div>
+        <h2>What ZOVA Can Do</h2>
+        <p>Pick any capability to open its dedicated step-by-step workspace manual with screen captures and dialog guides.</p>
+      </div>
+
+      <div class="grid-3">
+        <a href="workspaces.html#receptionist" class="card card-link">
+          <div>
+            <div class="icon-box blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Smart Receptionist</h3>
+            <p>Welcomes arriving visitors with camera lock-on, answers office directory questions, and logs guest check-ins automatically.</p>
+          </div>
+          <span class="card-arrow">Open Workspace Guide →</span>
+        </a>
+
+        <a href="workspaces.html#teacher" class="card card-link">
+          <div>
+            <div class="icon-box emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>AI Teacher &amp; LMS</h3>
+            <p>Turns uploaded textbook PDFs into interactive classroom lessons in any enabled language with live doubt Q&amp;A and Roll Call.</p>
+          </div>
+          <span class="card-arrow">Open Workspace Guide →</span>
+        </a>
+
+        <a href="workspaces.html#companion" class="card card-link">
+          <div>
+            <div class="icon-box blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>AI Companion</h3>
+            <p>Natural multi-language voice conversations with streaming audio, adjustable expo noise filtering, and autonomous gesture tags.</p>
+          </div>
+          <span class="card-arrow">Open Workspace Guide →</span>
+        </a>
+
+        <a href="workspaces.html#event" class="card card-link">
+          <div>
+            <div class="icon-box amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <h3>Event Helper &amp; Stage Host</h3>
+            <p>Hosts inaugurations and expos with one-tap VIP welcomes, schedule announcements, stage dances, and audience compliments.</p>
+          </div>
+          <span class="card-arrow">Open Workspace Guide →</span>
+        </a>
+
+        <a href="workspaces.html#vision" class="card card-link">
+          <div>
+            <div class="icon-box blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Multimodal Vision AI</h3>
+            <p>Identifies objects held in front of the camera, reads printed badges or signs aloud, and tracks faces smoothly.</p>
+          </div>
+          <span class="card-arrow">Open Workspace Guide →</span>
+        </a>
+
+        <a href="workspaces.html#controller" class="card card-link">
+          <div>
+            <div class="icon-box red">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="17" cy="11" r="1"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+            </div>
+            <h3>Remote &amp; Motion Studio</h3>
+            <p>Drive base wheels, calibrate handshakes, record physical arm dances with audio tracks, or teleoperate over Wi-Fi browser.</p>
+          </div>
+          <span class="card-arrow">Open Workspace Guide →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section: Deep-Dive Destination Cards -->
+    <section class="section-block" style="margin-bottom:10px;">
+      <div class="section-head">
+        <div class="eyebrow">Explore Further</div>
+        <h2>Configuration, Engineering &amp; Support</h2>
+      </div>
+      <div class="grid-3">
+        <a href="settings.html" class="card card-link">
+          <div>
+            <h3>Settings, API &amp; Engineer Mode</h3>
+            <p>Set up and verify your Gemini API key, toggle 22 active languages, Offline AI Studio, Service Tools, and Kiosk lock (<code>1234</code>).</p>
+          </div>
+          <span class="card-arrow">Go to Settings &amp; API Guide →</span>
+        </a>
+
+        <a href="hardware.html" class="card card-link">
+          <div>
+            <h3>Hardware &amp; Battery Manual</h3>
+            <p>View ST3215 servo tick ranges, 12.8V LiFePO4 charging safety, Dual-ESP32 layout, and transport rules.</p>
+          </div>
+          <span class="card-arrow">Go to Hardware Specs →</span>
+        </a>
+
+        <a href="support.html" class="card card-link">
+          <div>
+            <h3>Troubleshoot &amp; FAQ</h3>
+            <p>10-second symptom diagnostics for USB dots, speaker audio, expo mic sensitivity, languages, and common questions.</p>
+          </div>
+          <span class="card-arrow">Go to Support &amp; FAQ →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>STEM-Xpert • Techgenius Robotics and Technology Ventures LLP</strong> — ZOVA OPTIMUS™ Operation Manual v2.9</div>
+      <div style="display:flex;gap:14px;">
+        <a href="ZOVA_OPTIMUS_Shipping_Manual.pdf" target="_blank" style="text-decoration:none;color:var(--brand-navy);font-weight:600;">Download Shipping PDF</a>
+        <a href="print-manual.html" style="text-decoration:none;color:var(--brand-navy);font-weight:600;">Printable Booklet</a>
+        <a href="workspaces.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">Workspaces (6) →</a>
+        <a href="support.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">Troubleshoot &amp; FAQ →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Expanded View" />
+    <div class="lightbox-bar">
+      <button class="btn-secondary" id="lbPrev" type="button" style="padding:6px 12px;font-size:0.8rem;">← Prev</button>
+      <span id="lightboxCaption">Screen</span>
+      <button class="btn-secondary" id="lbNext" type="button" style="padding:6px 12px;font-size:0.8rem;">Next →</button>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-box">
+      <div class="search-input-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search modes, settings, hardware specs, FAQ..." autocomplete="off" />
+        <button class="btn-secondary" id="closeSearchBtn" type="button" style="padding:4px 10px;font-size:0.75rem;">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

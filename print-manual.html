@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZOVA OPTIMUS™ — Printable Shipping &amp; Operator Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 13mm 14mm 14mm 14mm;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #cbd5e1;
+      --soft: #f8fafc;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --amber-bg: #fffbeb;
+      --amber: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      font-size: 9.6pt;
+      line-height: 1.46;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen preview wrapper */
+    .booklet {
+      width: 210mm;
+      margin: 12px auto;
+      background: #ffffff;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 270mm;
+      padding: 13mm 14mm 12mm;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+      border-bottom: none;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .booklet { width: 100%; margin: 0; }
+      .page {
+        width: auto;
+        min-height: 267mm;
+        padding: 0;
+        border-bottom: none;
+      }
+      .no-print { display: none !important; }
+    }
+
+    /* Screen Print Toolbar */
+    .print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .print-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Page Chrome */
+    .running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 7.8pt;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .running-head strong { color: var(--ink); }
+
+    .running-foot {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: var(--muted);
+    }
+
+    /* Typography & Sectioning */
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    h1 {
+      font-size: 23pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    p { color: var(--ink-2); margin-bottom: 6px; }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.2pt;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 0 4px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
+    /* Grids & Cards */
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 9px 11px;
+      background: var(--soft);
+    }
+    .box.white { background: #ffffff; }
+    .box.danger { background: var(--red-bg); border-color: #fecaca; }
+    .box.info { background: var(--blue-bg); border-color: #bfdbfe; }
+    .box.warn { background: var(--amber-bg); border-color: #fde68a; }
+    .box.ok { background: var(--green-bg); border-color: #a7f3d0; }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #fff;
+      text-align: center;
+    }
+    .metric strong { display: block; font-size: 13pt; font-weight: 800; color: var(--ink); }
+    .metric span { font-size: 7.4pt; color: var(--muted); font-weight: 600; }
+
+    /* Figures */
+    .fig {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #0f172a;
+    }
+    .fig-cap {
+      padding: 4px 8px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+    }
+
+    /* Workspace Print Rows */
+    .ws-row {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .ws-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7pt;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    ul.compact { padding-left: 15px; margin-top: 4px; }
+    ul.compact li { margin-bottom: 3px; font-size: 8.6pt; color: var(--ink-2); }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+    }
+    th, td {
+      padding: 5.5px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      background: #f1f5f9;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Step number badge */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.8pt;
+      font-weight: 700;
+      margin-right: 5px;
+    }
+
+    .checklist { list-style: none; padding: 0; }
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dotted var(--line);
+      font-size: 8.8pt;
+      color: var(--ink-2);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .chk-sq {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar no-print">
+    <div><strong>ZOVA OPTIMUS™ Shipping Hardcopy Booklet (A4)</strong> — Ready for printing or PDF save</div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="booklet">
+
+    <!-- ==================== PAGE 1: COVER & BOX CHECKLIST ==================== -->
+    <section class="page">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="9" fill="#0F172A"/>
+              <rect x="7" y="11" width="26" height="14" rx="5" stroke="#E2E8F0" stroke-width="1.8"/>
+              <circle cx="15" cy="18" r="3" fill="#DC2626"/>
+              <circle cx="25" cy="18" r="3" fill="#DC2626"/>
+              <path d="M14 29H26" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div style="font-size:11pt;font-weight:800;letter-spacing:-0.01em;">STEM-Xpert</div>
+              <div style="font-size:8pt;color:var(--muted);font-weight:600;">Techgenius Robotics and Technology Ventures LLP</div>
+            </div>
+          </div>
+          <div style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:8pt;color:var(--muted);">
+            <div>OPERATOR MANUAL • OS v2.9</div>
+            <div>SHIPPING EDITION</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.12fr 0.88fr;gap:16px;align-items:center;margin-bottom:14px;">
+          <div>
+            <div class="eyebrow">Humanoid Robotics Platform</div>
+            <h1>ZOVA OPTIMUS™<br/>Operation Manual</h1>
+            <p style="margin-top:8px;font-size:10pt;">
+              Complete Operator, Classroom, Exhibition &amp; Maintenance Guide for ZOVA OPTIMUS™.
+              Keep this booklet with the robot during transport, onboarding, and daily operation.
+            </p>
+
+            <div class="row-2" style="margin-top:12px;gap:8px;">
+              <div class="metric"><strong>9 DOF Total</strong><span>6 Arms + 1 Head + 2 Wheels</span></div>
+              <div class="metric"><strong>6 Workspaces</strong><span>Dedicated Role Modes</span></div>
+              <div class="metric"><strong>22 Languages</strong><span>Voice, Chat &amp; LMS</span></div>
+              <div class="metric"><strong>6–8 Hours</strong><span>12.8V 30Ah LiFePO4</span></div>
+            </div>
+
+            <div class="box white" style="margin-top:12px;">
+              <div class="eyebrow">Box Contents Checklist</div>
+              <ul class="checklist">
+                <li><span class="chk-sq"></span><span>ZOVA OPTIMUS™ 9 DOF Humanoid Robot Unit</span></li>
+                <li><span class="chk-sq"></span><span>Integrated Android Chest Tablet (OS v2.9 Pre-installed)</span></li>
+                <li><span class="chk-sq"></span><span>External 14.6V 5A XT60 Smart Battery Charger</span></li>
+                <li><span class="chk-sq"></span><span>Internal Chest Bluetooth Audio Receiver (Pre-paired)</span></li>
+                <li><span class="chk-sq"></span><span>Printed Shipping Operation Manual &amp; Inspection Card</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;">
+            <img src="assets/robot/zova_cutout_front.png" alt="ZOVA OPTIMUS Humanoid Robot" style="width:100%;max-height:142mm;object-fit:contain;display:block;margin:0 auto;" />
+            <div style="font-size:7.6pt;color:var(--muted);font-weight:600;margin-top:6px;">
+              Dual MAX7219 LED Eye Visor • Optical Camera • Chest Touch Console • Dual Torso Strips
+            </div>
+          </div>
+        </div>
+
+        <div class="box danger">
+          <h3>Critical Unboxing &amp; Handling Rule</h3>
+          <p style="margin:0;font-size:8.8pt;">
+            <strong>NEVER lift, drag, or pull ZOVA by the arms, elbows, wrists, fingers, head, or chest tablet.</strong>
+            Always push gently at the lower fiberglass waist or lift strictly from beneath the solid base rim.
+            Keep away from water spills, stairs, loose floor cables, and carpet steps over 1 cm.
+          </p>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 1 of 8 — Overview &amp; Inspection</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: STARTUP, DASHBOARD & SAFETY BAR ==================== -->
+    <section class="page">
+      <div>
+        <div class="running-head">
+          <span><strong>ZOVA OPTIMUS™</strong> Operation Manual</span>
+          <span>Section 01 — Daily Startup &amp; Dashboard</span>
+        </div>
+
+        <div class="eyebrow">Step 01 — Daily Power-On Sequence</div>
+        <h2>Start Up ZOVA in 3 Steps</h2>
+        <div class="row-3" style="margin-bottom:12px;">
+          <div class="box white">
+            <h3><span class="step-badge">1</span>Power On Chest Tablet First</h3>
+            <p style="font-size:8.4pt;margin:0;">
+              The Android chest tablet runs on its own internal battery. If switched off, press and hold its physical side/top power button manually until ZOVA OS boots, then confirm Wi-Fi (or Offline AI) &amp; speaker link.
+            </p>
+          </div>
+          <div class="box white">
+            <h3><span class="step-badge">2</span>Switch Main Power ON</h3>
+            <p style="font-size:8.4pt;margin:0;">
+              Flip the rear lower chassis main rocker switch to <strong>ON</strong>. The 12.8V LiFePO4 battery powers the MAX7219 crimson LED eyes, torso glow strips, 7 bus servos, and wheel drive controllers.
+            </p>
+          </div>
+          <div class="box white">
+            <h3><span class="step-badge">3</span>Verify Green Board Dots</h3>
+            <p style="font-size:8.4pt;margin:0;">
+              Check the top-right Dashboard header: both <strong>Board 1</strong> (Arms/Eyes) and <strong>Board 2</strong> (Wheel Base) dots must glow green with <code>SYSTEM ONLINE</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="fig" style="margin-bottom:12px;">
+          <img src="assets/screenshots/01_dashboard.png" alt="ZOVA Master Dashboard" />
+          <div class="fig-cap">Master Dashboard — Top Telemetry &amp; Language Bar, 6 Workspace Cards, and Persistent Bottom Safety Bar</div>
+        </div>
+
+        <div class="row-2" style="margin-bottom:10px;">
+          <div class="box white">
+            <h3>Bottom Safety Bar Controls (Always Visible)</h3>
+            <ul class="compact">
+              <li><code>TOOLS</code> — Opens Service Diagnostics (live servo ticks, eye LEDs, wheel tests).</li>
+              <li><code>FREE TEACH</code> — Safely releases servo holding torque so arms move freely by hand.</li>
+              <li><code>CENTER ALL</code> — Moves all 7 upper-body servos smoothly to neutral center (<code>2048</code>).</li>
+              <li><code>EMERGENCY STOP</code> — Immediately halts wheel motors and clears active motion queues.</li>
+              <li><code>SCREENSAVER</code> / <code>SETTINGS</code> — Idle branded screen or configuration console.</li>
+            </ul>
+          </div>
+          <div class="box ok">
+            <h3>Safe Nightly Shutdown Checklist</h3>
+            <ul class="compact">
+              <li>Open <strong>Remote Controller</strong> and tap <code>HOME &amp; RELAX</code> so arms rest unstrained.</li>
+              <li>Flip the rear chassis main power rocker switch to <strong>OFF</strong>.</li>
+              <li>Plug the <code>14.6V 5A XT60</code> charger into the base port (full charge in 3–4 hrs).</li>
+              <li>Put the chest tablet to sleep or power it down separately if storing for several days.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 2 of 8 — Daily Startup &amp; Master Dashboard</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: WORKSPACES 1 TO 3 ==================== -->
+    <section class="page">
+      <div>
+        <div class="running-head">
+          <span><strong>ZOVA OPTIMUS™</strong> Operation Manual</span>
+          <span>Section 02 — Autonomous Workspaces (1–3)</span>
+        </div>
+
+        <div class="eyebrow">Workspaces (Part 1 of 2)</div>
+        <h2>Receptionist, Classroom Teacher &amp; Companion</h2>
+
+        <div class="ws-row">
+          <div>
+            <span class="ws-tag">1. ReceptionistFragment</span>
+            <h3>Smart Receptionist (Concierge Mode)</h3>
+            <p style="font-size:8.4pt;">Built for office lobbies, clinics, school receptions, and corporate exhibition booths.</p>
+            <ul class="compact">
+              <li>Automatically detects approaching visitors, executes your greeting gesture (<code>Namaste</code> / <code>Handshake</code> / <code>Wave</code>), and speaks in the active language with a 5-second anti-repeat timer.</li>
+              <li>4 instant concierge actions: <code>Welcome Greeting</code>, <code>Building Directory</code>, <code>Check-In Visitor</code>, and <code>Offer Seat / Water</code>.</li>
+              <li>Gear icon sets Organization Name, Custom Greeting, FAQ Knowledge Base, and opens the exported Visitor Logbook.</li>
+            </ul>
+          </div>
+          <div class="fig">
+            <img src="assets/screenshots/02_receptionist.png" alt="Smart Receptionist Workspace" />
+            <div class="fig-cap">Smart Receptionist — Live Camera Lock-On &amp; 4 Concierge Quick Actions</div>
+          </div>
+        </div>
+
+        <div class="ws-row">
+          <div>
+            <span class="ws-tag">2. TeacherFragment / LMS</span>
+            <h3>AI Teacher &amp; LMS Classroom</h3>
+            <p style="font-size:8.4pt;">Turns textbooks and course materials into structured interactive spoken classroom sessions.</p>
+            <ul class="compact">
+              <li>Pick pre-loaded STEM modules or tap <code>Prepare Custom Lesson</code> to upload any local <code>.PDF</code> file or syllabus notes.</li>
+              <li>Fully synchronized with Settings languages—lessons, voice delivery, and Q&amp;A adapt automatically to the selected language.</li>
+              <li>Includes student <code>Roll Call</code>, chapter pacing, and live spoken doubt resolution.</li>
+            </ul>
+          </div>
+          <div class="fig">
+            <img src="assets/screenshots/03_teacher_lms.png" alt="AI Teacher LMS Workspace" />
+            <div class="fig-cap">AI Teacher &amp; LMS — Syllabus Modules &amp; Custom PDF Lesson Builder</div>
+          </div>
+        </div>
+
+        <div class="ws-row" style="margin-bottom:0;">
+          <div>
+            <span class="ws-tag">3. CompanionFragment</span>
+            <h3>AI Companion (Voice &amp; Chat)</h3>
+            <p style="font-size:8.4pt;">Natural multi-language conversational assistant with expressive eyes and context-aware arm gestures.</p>
+            <ul class="compact">
+              <li>Hands-free wake word <code>"Hey Zova"</code> alongside an on-screen text keyboard and microphone push-to-talk button.</li>
+              <li>Bottom <code>Mic Sensitivity</code> slider tunes pickup from <strong>Very High (Quiet Room)</strong> down to <strong>Expo Hall / Loud Stage</strong>.</li>
+              <li>Right-edge vertical orange slider adjusts speaker volume live; short 1–3 word replies stay compact without unnecessary arm loops.</li>
+            </ul>
+          </div>
+          <div class="fig">
+            <img src="assets/screenshots/04_companion_chat.png" alt="AI Companion Workspace" />
+            <div class="fig-cap">AI Companion — Streaming Voice Transcript, Mic Sensitivity &amp; Volume Bar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 3 of 8 — Workspaces 1–3</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: WORKSPACES 4 TO 6 ==================== -->
+    <section class="page">
+      <div>
+        <div class="running-head">
+          <span><strong>ZOVA OPTIMUS™</strong> Operation Manual</span>
+          <span>Section 02 — Autonomous Workspaces (4–6)</span>
+        </div>
+
+        <div class="eyebrow">Workspaces (Part 2 of 2)</div>
+        <h2>Event Host, Vision AI &amp; Motion Controller</h2>
+
+        <div class="ws-row">
+          <div>
+            <span class="ws-tag">4. EventHelperFragment</span>
+            <h3>Event Helper &amp; Stage Host</h3>
+            <p style="font-size:8.4pt;">Dedicated stage presenter mode for inaugurations, expos, school annual days, and VIP welcomes.</p>
+            <ul class="compact">
+              <li>Triggers scripted VIP Dignitary introductions, event schedules, and synchronized celebration dances with music.</li>
+              <li><strong>Audience Vision Greet</strong> captures a 5-second camera glance and delivers a polite tailored compliment.</li>
+              <li>Configure event title, VIP names, and custom schedule cues in Event Helper Settings.</li>
+            </ul>
+          </div>
+          <div class="fig">
+            <img src="assets/screenshots/05_event_helper.png" alt="Event Helper Workspace" />
+            <div class="fig-cap">Event Helper — VIP Welcomes, Event Timeline &amp; Synchronized Dance Triggers</div>
+          </div>
+        </div>
+
+        <div class="ws-row">
+          <div>
+            <span class="ws-tag">5. VisionFragment</span>
+            <h3>Multimodal Vision AI</h3>
+            <p style="font-size:8.4pt;">Uses the optical camera + Gemini Vision (or Offline Qwen2-VL) to see and explain objects live.</p>
+            <ul class="compact">
+              <li><code>IN-HAND OBJECT ID</code> identifies held items or tools in front of the lens.</li>
+              <li><code>HOW DO I LOOK?</code> delivers friendly appearance &amp; attire feedback for guests.</li>
+              <li><code>DESCRIBE SCENE</code> explains room layout; <code>READ TEXT &amp; SIGNS</code> reads badges, labels, or whiteboards aloud.</li>
+            </ul>
+          </div>
+          <div class="fig">
+            <img src="assets/screenshots/06_vision_ai.png" alt="Vision AI Workspace" />
+            <div class="fig-cap">Multimodal Vision AI — Live Lens Feed &amp; One-Tap Visual Analysis Chips</div>
+          </div>
+        </div>
+
+        <div class="ws-row" style="margin-bottom:0;">
+          <div>
+            <span class="ws-tag">6. ControllerFragment &amp; Web Console</span>
+            <h3>Remote Controller &amp; Action Recorder</h3>
+            <p style="font-size:8.4pt;">Direct posture control, Handshake/Namaste teaching, choreography recording, and Wi-Fi stage control.</p>
+            <ul class="compact">
+              <li>Top bar triggers <code>Home &amp; Relax</code>, <code>Release Torque</code>, and <code>Hold Position</code>; built-in buttons play or re-teach Handshake &amp; Namaste heights.</li>
+              <li><strong>Physical Teach Mode</strong>: Enter a move name, tap <code>Start Recording</code>, pose arms smoothly by hand, save, loop, or link an MP3 track.</li>
+              <li>Top header shows your local Wi-Fi Remote Console address (<code>http://&lt;tablet-ip&gt;:8080</code>) for backstage phone/laptop control.</li>
+            </ul>
+          </div>
+          <div class="fig">
+            <img src="assets/screenshots/07_controller_main.png" alt="Remote Controller Workspace" />
+            <div class="fig-cap">Command Hub — State Controls, Built-In Gestures, Action Recorder &amp; Server URL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 4 of 8 — Workspaces 4–6</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: GEMINI API SETUP GUIDE ==================== -->
+    <section class="page">
+      <div>
+        <div class="running-head">
+          <span><strong>ZOVA OPTIMUS™</strong> Operation Manual</span>
+          <span>Section 03 — Gemini Cloud API Setup &amp; Verification</span>
+        </div>
+
+        <div class="eyebrow">Cloud AI Provisioning</div>
+        <h2>How to Create, Add &amp; Verify a Gemini API Key</h2>
+        <p style="font-size:8.8pt;margin-bottom:10px;">
+          ZOVA supports both Cloud Gemini AI (online Wi-Fi) and Offline GGUF AI (no internet). Follow Parts A &amp; B below to activate or replace your own Google Gemini API key.
+        </p>
+
+        <div class="box white" style="margin-bottom:10px;">
+          <h3>Part A — Generate an API Key on Google AI Studio (Browser)</h3>
+          <ol style="padding-left:16px;font-size:8.4pt;color:var(--ink-2);margin:4px 0 8px;">
+            <li>Open Chrome on any laptop or tablet, visit <code>https://aistudio.google.com</code>, click <strong>Get started</strong>, and sign in with your Google account.</li>
+            <li>From the left navigation select <strong>API Keys</strong> (<code>aistudio.google.com/api-keys</code>) and click <strong>Create API key</strong> in the top right.</li>
+            <li>Enter a key name (e.g., <code>zova api</code>), select or create a Google Cloud project (e.g., <code>zova</code>), and click <strong>Create key</strong>.</li>
+            <li>Open <strong>API key details</strong> and click <strong>Copy key</strong>. Keep the key private. For large expos, attach billing under <em>Billing Tier</em> to lift free rate limits.</li>
+          </ol>
+
+          <div class="row-3" style="gap:8px;">
+            <div class="fig">
+              <img src="assets/api_guide/02_aistudio_apikeys.png" alt="AI Studio API Keys" />
+              <div class="fig-cap">A1. Open API Keys &amp; click Create API key</div>
+            </div>
+            <div class="fig">
+              <img src="assets/api_guide/03_create_key_modal.png" alt="Create API Key Modal" />
+              <div class="fig-cap">A2. Name key &amp; select/create project</div>
+            </div>
+            <div class="fig">
+              <img src="assets/api_guide/04_copy_api_key.png" alt="Copy API Key Modal" />
+              <div class="fig-cap">A3. Click Copy key in API key details</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2" style="align-items:center;">
+          <div class="box white">
+            <h3>Part B — Paste &amp; Verify inside ZOVA Settings</h3>
+            <ul class="compact">
+              <li>On ZOVA's chest tablet, tap <strong>Settings</strong> and scroll to <strong>AI Intelligence &amp; Brain</strong>. Ensure <code>100% Offline AI Mode</code> is switched <strong>OFF</strong> and Wi-Fi is connected.</li>
+              <li>Paste your copied key (<code>AQ...</code> or <code>AIza...</code>) into <strong>Google Gemini Cloud API (Production Key)</strong>.</li>
+              <li>Tap the blue <code>TEST &amp; SAVE KEY</code> button. ZOVA tests Google servers live and displays green <code>Key Configured — Active: gemini-flash-latest</code> on success.</li>
+              <li>Select <code>FLASH LATEST</code> (deep reasoning) or <code>FLASH-LITE LATEST</code> (fastest responses), check <code>Token Tracker</code>, and tap <strong>SAVE &amp; APPLY SETTINGS</strong> at bottom.</li>
+            </ul>
+          </div>
+          <div class="fig">
+            <img src="assets/screenshots/10f_settings_gemini_api.png" alt="ZOVA Tablet Gemini API Configuration" />
+            <div class="fig-cap">B1. Paste Key → Tap TEST &amp; SAVE KEY → Verify Green Active Badge</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 5 of 8 — Gemini API Connection Guide</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: LANGUAGES, DIAGNOSTICS & ADMIN ==================== -->
+    <section class="page">
+      <div>
+        <div class="running-head">
+          <span><strong>ZOVA OPTIMUS™</strong> Operation Manual</span>
+          <span>Section 04 — Languages, Diagnostics &amp; Engineer Mode</span>
+        </div>
+
+        <div class="row-2" style="margin-bottom:10px;">
+          <div class="box white">
+            <div class="eyebrow">22 Regional &amp; Global Languages</div>
+            <h3>Multi-Language Selection</h3>
+            <p style="font-size:8.4pt;">
+              Tick any languages needed inside <strong>Settings → Active Languages</strong> (English, Malayalam, Hindi, Arabic, Kannada, Tamil, Telugu, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, Spanish, French, German, Japanese, Korean, Chinese, Russian, Portuguese, Italian).
+              Enabled choices immediately appear in the Dashboard bar and adapt speech, TTS, and AI Teacher lessons.
+            </p>
+            <div class="fig" style="margin-top:6px;">
+              <img src="assets/screenshots/10b_settings_languages_voice.png" alt="Settings Active Languages Selector" />
+              <div class="fig-cap">Tick Languages to Activate Across Dashboard &amp; AI Modes</div>
+            </div>
+          </div>
+
+          <div class="box white">
+            <div class="eyebrow">Pre-Event Hardware Check</div>
+            <h3>Service Diagnostics (Tools HUD)</h3>
+            <p style="font-size:8.4pt;">
+              Tap <code>TOOLS</code> on the Dashboard bottom dock before an event to inspect live <code>ST3215</code> joint encoder ticks (<code>S1–S7</code>, centered around <code>2048</code>), release or re-center servo torque, cycle all 8 crimson <code>MAX7219</code> eye expressions, and test safe <code>500ms</code> wheel motor pulses.
+            </p>
+            <div class="fig" style="margin-top:6px;">
+              <img src="assets/screenshots/08_tools_diagnostics.png" alt="Robot Tools Diagnostics" />
+              <div class="fig-cap">Live S1–S7 Ticks, 8 Eye Matrix Patterns &amp; Drive Pulses</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box info" style="margin-bottom:10px;">
+          <h3>Engineer Mode, Offline GGUF Studio &amp; Kiosk Exit (Admin PIN: 1234)</h3>
+          <ul class="compact">
+            <li><strong>Unlock Engineer Mode:</strong> In Settings, tap the <em>ROBOT SETTINGS</em> header <strong>5 times</strong> (or press Unlock) and enter PIN <code>1234</code>.</li>
+            <li><strong>Offline AI Models Studio:</strong> Switch <code>100% Offline AI Mode</code> ON to run pre-loaded local models (<code>Qwen 2.5</code>, <code>Sarvam-1</code>, <code>Qwen2-VL Vision</code>) without any venue internet connection.</li>
+            <li><strong>Exit to Android OS:</strong> Long-press the <code>ZOVA OPTIMUS</code> title in the Dashboard top-left header and enter <code>1234</code> to access Android system Wi-Fi or Bluetooth pairing.</li>
+          </ul>
+        </div>
+
+        <div class="row-2">
+          <div class="box white">
+            <h3>Face Enrollment (Receptionist &amp; VIPs)</h3>
+            <p style="font-size:8.4pt;margin:0;">
+              Open <strong>Settings → Vision &amp; Face Registration</strong> to capture staff or VIP faces via the front camera. Registered people are recognized and greeted personally by name when approaching ZOVA.
+            </p>
+          </div>
+          <div class="box white">
+            <h3>Browser Backstage Remote Console</h3>
+            <p style="font-size:8.4pt;margin:0;">
+              On the same Wi-Fi network as the tablet, open <code>http://&lt;tablet-ip&gt;:8080</code> (shown on the Controller header) from any phone or laptop to cue speech, gestures, dances, or emergency stops backstage.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 6 of 8 — Languages, Diagnostics &amp; Admin Controls</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: HARDWARE SPECS & 9 DOF TABLE ==================== -->
+    <section class="page">
+      <div>
+        <div class="running-head">
+          <span><strong>ZOVA OPTIMUS™</strong> Operation Manual</span>
+          <span>Section 05 — 9 DOF Kinematics, Electronics &amp; Battery</span>
+        </div>
+
+        <div class="eyebrow">Mechanical &amp; Electrical Reference</div>
+        <h2>9 DOF Articulation &amp; ST3215 Servo Limits</h2>
+        <p style="font-size:8.6pt;margin-bottom:8px;">
+          <strong>Total Kinematic DOF = 9:</strong> Left Arm (<strong>3 DOF</strong>) + Right Arm (<strong>3 DOF</strong>) + Head Yaw (<strong>1 DOF</strong>) = 7 Feetech ST3215 smart bus servos (<code>1 Mbaud</code> half-duplex, 12-bit magnetic encoder <code>0–4095</code>, neutral center <code>2048</code>) + <strong>2 DOF Differential Drive Base</strong> (Left + Right DC wheel motors).
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Joint / Axis</th>
+              <th>Bus ID</th>
+              <th>Center Ticks</th>
+              <th>Safe Min–Max</th>
+              <th>Mechanical Angle</th>
+              <th>Motion Function</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Left Shoulder Rotate</td><td><code>ID 1</code></td><td><code>2048</code></td><td><code>1500 – 2600</code></td><td>131.8° → 228.5°</td><td>Arm elevation &amp; forward swing</td></tr>
+            <tr><td>Left Wrist Rotate</td><td><code>ID 2</code></td><td><code>2048</code></td><td><code>1200 – 2900</code></td><td>105.4° → 254.8°</td><td>Hand pronation &amp; supination</td></tr>
+            <tr><td>Left Elbow Fold</td><td><code>ID 3</code></td><td><code>2048</code></td><td><code>1400 – 2700</code></td><td>123.0° → 237.3°</td><td>Forearm flex &amp; extension</td></tr>
+            <tr><td>Right Shoulder Rotate</td><td><code>ID 4</code></td><td><code>2048</code></td><td><code>1500 – 2600</code></td><td>131.8° → 228.5°</td><td>Arm elevation &amp; forward swing</td></tr>
+            <tr><td>Right Wrist Rotate</td><td><code>ID 5</code></td><td><code>2048</code></td><td><code>1200 – 2900</code></td><td>105.4° → 254.8°</td><td>Hand pronation &amp; supination</td></tr>
+            <tr><td>Right Elbow Fold</td><td><code>ID 6</code></td><td><code>2048</code></td><td><code>1400 – 2700</code></td><td>123.0° → 237.3°</td><td>Forearm flex &amp; extension</td></tr>
+            <tr><td>Head Yaw Pan</td><td><code>ID 7</code></td><td><code>2048</code></td><td><code>1820 – 2275</code></td><td>80.0° → 100.0° (±10°)</td><td>Horizontal head turn inside shroud</td></tr>
+            <tr><td>Differential Drive Wheels</td><td><code>Base ×2</code></td><td>PWM</td><td><code>500ms</code> Watchdog</td><td>Forward / Back / Pivot</td><td>2 DOF mobile platform locomotion</td></tr>
+          </tbody>
+        </table>
+
+        <div class="row-2" style="margin-bottom:10px;">
+          <div class="box white">
+            <h3>Battery &amp; Charging Specifications</h3>
+            <ul class="compact">
+              <li><strong>Chemistry:</strong> <code>12.8V 30Ah (384Wh)</code> 4S5P LiFePO4 pack with <code>50A BMS</code>.</li>
+              <li><strong>Charger:</strong> External <code>14.6V 5A XT60</code> smart charger (3–4h charge → 6–8h operation).</li>
+              <li><strong>Safety:</strong> Never drive the base while the XT60 charger cable is plugged in.</li>
+              <li><strong>Tablet:</strong> Independent internal battery inside chest bezel; charge or boot independently if deeply discharged.</li>
+            </ul>
+          </div>
+          <div class="box white">
+            <h3>Control Electronics &amp; Sensors</h3>
+            <ul class="compact">
+              <li><strong>Controllers:</strong> Dual-ESP32 / ZOVA-Core V2.2 (USB-CDC <code>921,600 baud</code> to tablet; UART1 <code>1 Mbaud</code> motor relay).</li>
+              <li><strong>LED Eye Visor:</strong> Dual <code>MAX7219</code> 8×32 red matrices (50Hz SPI, 10 expressions + auto blink).</li>
+              <li><strong>Proximity Radar:</strong> <code>VL53L0X</code> Laser ToF (3–200cm) + <code>HC-SR04</code> Ultrasonic (2–400cm).</li>
+              <li><strong>Regulation:</strong> 5V @ 5A continuous buck + 3.3V LDO logic rail + 12V direct actuator rail.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box warn">
+          <h3>Shipping &amp; Transit Inspection Note</h3>
+          <p style="margin:0;font-size:8.4pt;">
+            After unboxing from a shipping crate, tap <code>TOOLS</code> on the Dashboard and check that all servo positions <code>S1–S7</code> report valid readings near <code>2048</code> before running full dance choreographies. Ensure arms swing clear of props and display stands.
+          </p>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 7 of 8 — Hardware Specifications &amp; Safety</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: TROUBLESHOOTING, FAQ & WARRANTY CARD ==================== -->
+    <section class="page">
+      <div>
+        <div class="running-head">
+          <span><strong>ZOVA OPTIMUS™</strong> Operation Manual</span>
+          <span>Section 06 — Troubleshooting, FAQ &amp; Dispatch Sign-Off</span>
+        </div>
+
+        <div class="eyebrow">Field Recovery</div>
+        <h2>Rapid Symptom Troubleshooting</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Likely Cause</th>
+              <th>Immediate Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chest tablet dark when chassis switch turns ON</strong></td>
+              <td>Chest tablet runs on its own battery and had powered down completely.</td>
+              <td>Press and hold the tablet's physical power button manually until ZOVA OS boots, then verify main switch &amp; green dots.</td>
+            </tr>
+            <tr>
+              <td><strong>Red dot on Board 1 or Board 2</strong></td>
+              <td>Rear chassis switch OFF or USB-C OTG plug shook loose during transit.</td>
+              <td>Confirm rear main switch ON, reseat chest USB-C OTG cable, approve Android USB prompt, or tap <code>Retry USB</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>No voice sound from robot</strong></td>
+              <td>Chest Bluetooth speaker off/unpaired or tablet media volume down.</td>
+              <td>Check Android Bluetooth audio connection, raise right-edge volume slider, verify language TTS data.</td>
+            </tr>
+            <tr>
+              <td><strong>Misses voice in loud exhibition hall</strong></td>
+              <td>Mic threshold set for quiet room or speaker aimed into mic array.</td>
+              <td>Slide <code>Mic Sensitivity</code> toward <strong>Expo / Loud Hall</strong> in Companion or Receptionist Settings.</td>
+            </tr>
+            <tr>
+              <td><strong>API Error or Cloud Timeout</strong></td>
+              <td>Unverified/expired Gemini key or venue Wi-Fi outage.</td>
+              <td>Re-enter key &amp; tap <code>TEST &amp; SAVE KEY</code> in Settings, or toggle <code>100% Offline AI Mode</code> ON.</td>
+            </tr>
+            <tr>
+              <td><strong>Arms hang limp or skip gestures</strong></td>
+              <td>Free Teach active or Talking Arm toggle off (or 1–3 word short reply).</td>
+              <td>Tap <code>CENTER ALL</code> on bottom Safety Bar; verify Talking Gestures toggle enabled in mode Settings.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="eyebrow">Quick FAQ</div>
+        <h2>Operator Questions</h2>
+        <div class="box white" style="margin-bottom:12px;">
+          <ul class="compact" style="margin:0;">
+            <li><strong>Can ZOVA teach our own PDF textbooks?</strong> Yes — open <strong>AI Teacher &amp; LMS</strong>, tap <code>Prepare Custom Lesson</code>, select any local <code>.PDF</code> and chosen language.</li>
+            <li><strong>How does Smart Handshake work?</strong> Ultrasonic/ToF + camera sensing raises the right arm cleanly to calibrated compliant coordinates, holds 5s, and relaxes.</li>
+            <li><strong>Can we record custom dances without coding?</strong> Yes — open <strong>Remote Controller</strong>, enter an action name, tap <code>Start Recording</code>, guide arms by hand, and save.</li>
+            <li><strong>Does ZOVA work with zero internet?</strong> Yes — enable <code>100% Offline AI Mode</code> inside Settings to run onboard GGUF language and vision models.</li>
+          </ul>
+        </div>
+
+        <div class="box white" style="border:1.5px solid var(--ink);">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px;">
+            <div>
+              <div class="eyebrow" style="margin:0;">Dispatch &amp; Customer Handover Record</div>
+              <strong style="font-size:10pt;">Techgenius Robotics and Technology Ventures LLP — STEM-Xpert</strong>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:7.6pt;color:var(--muted);">ZOVA OPTIMUS™ QC PASSED</span>
+          </div>
+          <div class="row-2" style="gap:10px;font-size:8.4pt;color:var(--ink-2);">
+            <div>Robot Serial / Unit ID: ___________________________</div>
+            <div>Software Version: <strong>ZOVA OS v2.9</strong></div>
+            <div>Hardware QC Verified (9 DOF &amp; Eyes): _______________</div>
+            <div>Dispatch Date: __________________________________</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="running-foot">
+        <span>Techgenius Robotics and Technology Ventures LLP • STEM-Xpert</span>
+        <span>Page 8 of 8 — Troubleshooting, FAQ &amp; Handover</span>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

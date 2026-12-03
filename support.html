@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOVA OPTIMUS™ — Troubleshooting &amp; Frequently Asked Questions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <rect x="7" y="11" width="26" height="14" rx="5" stroke="#E2E8F0" stroke-width="1.8"/>
+          <circle cx="15" cy="18" r="3" fill="#DC2626"/>
+          <circle cx="25" cy="18" r="3" fill="#DC2626"/>
+          <path d="M14 29H26" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">
+          <strong>ZOVA OPTIMUS</strong>
+          <span>STEM-Xpert Manual v2.9</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-item">Overview</a>
+        <a href="workspaces.html" class="nav-item">Workspaces (6)</a>
+        <a href="settings.html" class="nav-item">Settings &amp; Engineer</a>
+        <a href="hardware.html" class="nav-item">Hardware &amp; Safety</a>
+        <a href="support.html" class="nav-item active">Troubleshoot &amp; FAQ</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="search-btn" id="openSearchBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search manual...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-banner">
+      <div class="breadcrumb"><a href="index.html">Overview</a> <span>/</span> <span>Troubleshoot &amp; FAQ</span></div>
+      <h1>Rapid Troubleshooting &amp; FAQ</h1>
+      <p>Filter symptoms by subsystem or search common operational questions covering hardware connectivity, exhibition audio, multi-language AI, and Engineer Mode administration.</p>
+    </div>
+
+    <div class="docs-split">
+      <!-- Sticky Sub-Navigation -->
+      <aside class="side-toc">
+        <div class="side-toc-title">On This Page</div>
+        <a href="#troubleshooting" class="toc-link active">Troubleshooting Matrix</a>
+        <a href="#faq" class="toc-link">Frequently Asked Questions</a>
+      </aside>
+
+      <div>
+        <!-- 1. TROUBLESHOOTING MATRIX -->
+        <article id="troubleshooting" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Symptom-Based Troubleshooting</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Filter by Hardware, Audio &amp; Mic, Multi-Language &amp; AI, or Motion &amp; Servos.</p>
+            </div>
+            <span class="ws-tag">Field Recovery</span>
+          </div>
+
+          <div class="filter-row" id="troubleFilters">
+            <button type="button" class="filter-pill active" data-cat="all">All Issues</button>
+            <button type="button" class="filter-pill" data-cat="hardware">Hardware &amp; USB</button>
+            <button type="button" class="filter-pill" data-cat="audio">Audio &amp; Mic</button>
+            <button type="button" class="filter-pill" data-cat="ai">AI &amp; Languages</button>
+            <button type="button" class="filter-pill" data-cat="motion">Arms &amp; Motion</button>
+          </div>
+
+          <div class="trouble-grid" id="troubleGrid">
+            <div class="trouble-card" data-cat="hardware">
+              <h3>Red Dot on Board 1 or Board 2</h3>
+              <div class="trouble-cause">Cause: Chassis power switch is OFF or USB-C OTG cable shook loose.</div>
+              <ol class="trouble-steps">
+                <li>Verify rear main rocker switch is <strong>ON</strong> (torso glow strips illuminated).</li>
+                <li>Reseat the USB-C OTG connector behind the chest tablet.</li>
+                <li>Approve the Android USB permission prompt if shown, or tap <code>Retry USB</code> inside Command Hub.</li>
+              </ol>
+            </div>
+
+            <div class="trouble-card" data-cat="hardware">
+              <h3>Wheel Base Does Not Respond to Commands</h3>
+              <div class="trouble-cause">Cause: Board 2 UART link unpowered, E-Stop latched, or low 12.8V battery rail.</div>
+              <ol class="trouble-steps">
+                <li>Check the Dashboard top bar: confirm both <code>Board 1</code> and <code>Board 2</code> indicators show green.</li>
+                <li>Unplug the external <code>14.6V XT60</code> battery charger before attempting base drive.</li>
+                <li>Test safe short pulses in Dashboard <code>Tools</code> → <code>Motor Tests</code>.</li>
+              </ol>
+            </div>
+
+            <div class="trouble-card" data-cat="audio">
+              <h3>Robot Speaks Silently (No Sound from Speaker)</h3>
+              <div class="trouble-cause">Cause: Chest tablet Bluetooth speaker disconnected or media volume muted.</div>
+              <ol class="trouble-steps">
+                <li>Ensure ZOVA's internal Bluetooth audio receiver is paired in Android Bluetooth settings.</li>
+                <li>Raise the vertical orange volume slider on the right edge of AI Companion or Chat HUD.</li>
+                <li>Confirm selected language TTS voice data is installed on the tablet.</li>
+              </ol>
+            </div>
+
+            <div class="trouble-card" data-cat="audio">
+              <h3>ZOVA Misses Voice in Crowded Expo Hall</h3>
+              <div class="trouble-cause">Cause: Mic noise gate set too tight or background music competing with speech.</div>
+              <ol class="trouble-steps">
+                <li>Open <strong>AI Companion</strong> or <strong>Smart Receptionist Settings</strong>.</li>
+                <li>Drag the <code>Mic Sensitivity</code> slider toward <strong>Expo / Loud Hall</strong>.</li>
+                <li>Keep external speaker pointing forward away from the top chest tablet mic array.</li>
+              </ol>
+            </div>
+
+            <div class="trouble-card" data-cat="ai">
+              <h3>Kannada / Regional Language Shows Unsupported or Replies in English</h3>
+              <div class="trouble-cause">Cause: Target language checkbox unchecked or Offline GGUF pack lacks Indic font/script.</div>
+              <ol class="trouble-steps">
+                <li>Open <strong>Settings</strong> and tick the language checkbox (e.g. Kannada, Tamil, Telugu, Malayalam, Hindi).</li>
+                <li>Select that language tab directly on the Dashboard header before launching a workspace.</li>
+                <li>Ensure active Cloud AI routing (Gemini / Sarvam) or an updated multilingual model is selected.</li>
+              </ol>
+            </div>
+
+            <div class="trouble-card" data-cat="ai">
+              <h3>Slow Reply or Cloud Timeout on Venue Wi-Fi</h3>
+              <div class="trouble-cause">Cause: Congested expo cellular hotspot or expired cloud API quota.</div>
+              <ol class="trouble-steps">
+                <li>Connect tablet chest Wi-Fi to a dedicated 5GHz presenter hotspot.</li>
+                <li>Or unlock <strong>Engineer Mode (PIN: 1234)</strong> → switch to <strong>Offline Local GGUF AI</strong> for zero-internet replies.</li>
+              </ol>
+            </div>
+
+            <div class="trouble-card" data-cat="motion">
+              <h3>Arms Hang Slack / Won't Move During Chat</h3>
+              <div class="trouble-cause">Cause: Free Teach unlocked or "Talking Arm Gestures" toggle switched off.</div>
+              <ol class="trouble-steps">
+                <li>Tap <code>Center All</code> on the bottom Safety Bar to re-energize and home servos <code>1–7</code>.</li>
+                <li>Check that the <code>Arm Movement</code> / <code>Talking Gestures</code> toggle is enabled inside Receptionist or Companion Settings.</li>
+                <li>Note: short 1–3 word confirmations deliberately skip arm loops to look natural.</li>
+              </ol>
+            </div>
+
+            <div class="trouble-card" data-cat="motion">
+              <h3>One Arm Joint Appears Stiff or Reads Wrong Angle</h3>
+              <div class="trouble-cause">Cause: Mechanical collision or unseated 3-pin SCS servo bus daisy-chain plug.</div>
+              <ol class="trouble-steps">
+                <li>Hit <code>Emergency Stop</code> or <code>Free Teach</code> immediately.</li>
+                <li>Inspect Dashboard <code>Tools</code> telemetry (<code>S1–S7</code>) to see which servo ID stops reporting ticks near <code>2048</code>.</li>
+                <li>Verify clearance inside the safe tick table before tapping <code>Center All</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. FREQUENTLY ASKED QUESTIONS -->
+        <article id="faq" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>Frequently Asked Questions (FAQ)</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Click any question to expand quick operational answers.</p>
+            </div>
+            <span class="ws-tag">Operator Knowledge Base</span>
+          </div>
+
+          <div class="filter-row" id="faqFilters">
+            <button type="button" class="filter-pill active" data-faqcat="all">All Questions</button>
+            <button type="button" class="filter-pill" data-faqcat="general">Battery &amp; General</button>
+            <button type="button" class="filter-pill" data-faqcat="lang">Languages &amp; Voice</button>
+            <button type="button" class="filter-pill" data-faqcat="modes">Workspaces &amp; Motion</button>
+            <button type="button" class="filter-pill" data-faqcat="admin">Admin &amp; Kiosk</button>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item" data-faqcat="general">
+              <button class="faq-btn" type="button">
+                <span>Why didn't the chest tablet turn on when I flipped the main robot power switch?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">The chest Android tablet operates as an independent device with its own internal battery. If the tablet was shut down completely or drained, hold the physical power button on the tablet edge manually first until ZOVA OS boots, then switch ON the rear lower chassis main power rocker and verify green dots on <code>Board 1</code> and <code>Board 2</code>.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="general">
+              <button class="faq-btn" type="button">
+                <span>How long does ZOVA run on one battery charge, and how do I charge safely?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">ZOVA uses a <code>12.8V 30Ah (384Wh)</code> LiFePO4 battery pack with a built-in <code>50A BMS</code>. A 3–4 hour charge through the external <code>14.6V 5A XT60</code> port provides 6–8 hours of active exhibition runtime. Always unplug the charger before driving the base.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="admin">
+              <button class="faq-btn" type="button">
+                <span>How do I create, paste, and verify a new Google Gemini API key?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">Generate a key at <code>https://aistudio.google.com</code> under <strong>API Keys</strong> → <strong>Create API key</strong>, copy it, open <strong>Settings → AI Intelligence &amp; Brain</strong> on the chest tablet, paste it into the Gemini Cloud API box, and tap <strong>TEST &amp; SAVE KEY</strong> until the green <code>Key Configured</code> confirmation appears. Full step-by-step screenshots are in the <a href="settings.html#api-setup" style="color:var(--brand-blue);font-weight:600;">API Connection Setup guide</a>.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="lang">
+              <button class="faq-btn" type="button">
+                <span>How do I add Kannada, Tamil, Marathi, or other languages to the Dashboard?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">Open <strong>Settings</strong> from the bottom dock, scroll to the 22-Language Selector, and check every language your event needs. Those ticked languages appear automatically in the Dashboard switcher bar and synchronize AI prompts, voice recognition, TTS, and AI Teacher course generation.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="modes">
+              <button class="faq-btn" type="button">
+                <span>Can ZOVA teach custom school textbooks or company brochures?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">Yes. Inside <strong>AI Teacher &amp; LMS</strong> (Workspace 2), tap <code>Prepare Custom Lesson</code>, select any local <code>.PDF</code> file or paste structured notes, choose your active teaching language, and ZOVA splits it into spoken chapters with interactive voice Q&amp;A.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="modes">
+              <button class="faq-btn" type="button">
+                <span>How does Smart Handshake know when a visitor reaches out their hand?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">Using the lower chest <code>VL53L0X</code> laser ToF &amp; ultrasonic array plus camera detection, ZOVA raises the right shoulder, elbow, and wrist into calibrated compliant coordinates (<code>1697, 2008, 1731</code>), holds smoothly for 5 seconds, and relaxes back to neutral.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="modes">
+              <button class="faq-btn" type="button">
+                <span>Can I teach my own dance moves without writing code?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">Yes. Open <strong>Remote Controller &amp; Motion Studio</strong> (Workspace 6), enter an action name, tap <code>Start Recording</code> (which releases servo torque safely), physically guide ZOVA's arms and head through the sequence, and save. You can even link an MP3 track or trigger it by voice.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="admin">
+              <button class="faq-btn" type="button">
+                <span>What is the Engineer Mode &amp; Kiosk Exit PIN, and how do I exit to Android?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">The default technician PIN is <code>1234</code>. To unlock hidden Engineer controls (Offline GGUF Models, API keys, Kiosk Lockdown), tap the Settings header 5 times and enter <code>1234</code>. To temporarily exit ZOVA OS back to the Android launcher, long-press the <code>ZOVA OPTIMUS</code> title in the Dashboard top bar and enter <code>1234</code>.</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="admin">
+              <button class="faq-btn" type="button">
+                <span>Can an operator control ZOVA secretly from backstage during a stage event?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">Yes. Open the **Browser Remote Console** from any laptop or phone on the same Wi-Fi network at <code>http://&lt;tablet-ip&gt;:8080</code> (or HTTPS on port <code>8443</code>). The exact URL for your current network is displayed in the header of Workspace 6 (Command Hub).</div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faqcat="lang">
+              <button class="faq-btn" type="button">
+                <span>Why does ZOVA skip arm animations when saying quick words like "Okay" or "Yes"?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">By design, v2.9 only engages expressive conversational talking gestures on full sentences longer than a few words, and avoids unnecessary talking gestures during system announcements like language changes so robot body language stays natural.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>STEM-Xpert • Techgenius Robotics and Technology Ventures LLP</strong> — ZOVA OPTIMUS™ Support &amp; FAQ</div>
+      <div style="display:flex;gap:14px;">
+        <a href="hardware.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">← Hardware &amp; Safety</a>
+        <a href="index.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">Back to Overview →</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Expanded View" />
+    <div class="lightbox-bar">
+      <button class="btn-secondary" id="lbPrev" type="button" style="padding:6px 12px;font-size:0.8rem;">← Prev</button>
+      <span id="lightboxCaption">Screen</span>
+      <button class="btn-secondary" id="lbNext" type="button" style="padding:6px 12px;font-size:0.8rem;">Next →</button>
+    </div>
+  </div>
+
+  <div class="search-modal" id="searchModal">
+    <div class="search-box">
+      <div class="search-input-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search modes, settings, hardware specs, FAQ..." autocomplete="off" />
+        <button class="btn-secondary" id="closeSearchBtn" type="button" style="padding:4px 10px;font-size:0.75rem;">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

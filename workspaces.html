@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOVA OPTIMUS™ — All 6 Workspaces &amp; Screen Guides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <rect x="7" y="11" width="26" height="14" rx="5" stroke="#E2E8F0" stroke-width="1.8"/>
+          <circle cx="15" cy="18" r="3" fill="#DC2626"/>
+          <circle cx="25" cy="18" r="3" fill="#DC2626"/>
+          <path d="M14 29H26" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">
+          <strong>ZOVA OPTIMUS</strong>
+          <span>STEM-Xpert Manual v2.9</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-item">Overview</a>
+        <a href="workspaces.html" class="nav-item active">Workspaces (6)</a>
+        <a href="settings.html" class="nav-item">Settings &amp; Engineer</a>
+        <a href="hardware.html" class="nav-item">Hardware &amp; Safety</a>
+        <a href="support.html" class="nav-item">Troubleshoot &amp; FAQ</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="search-btn" id="openSearchBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search manual...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-banner">
+      <div class="breadcrumb"><a href="index.html">Overview</a> <span>/</span> <span>Workspaces</span></div>
+      <h1>The 6 Robotic Workspaces</h1>
+      <p>Complete visual manual for every application role, sub-dialog, and live control on ZOVA OPTIMUS OS. Click any screenshot to enlarge.</p>
+    </div>
+
+    <div class="docs-split">
+      <!-- Sticky Sub-Navigation -->
+      <aside class="side-toc">
+        <div class="side-toc-title">On This Page</div>
+        <a href="#receptionist" class="toc-link active">1. Smart Receptionist</a>
+        <a href="#teacher" class="toc-link">2. AI Teacher &amp; LMS</a>
+        <a href="#companion" class="toc-link">3. AI Companion</a>
+        <a href="#event" class="toc-link">4. Event Helper &amp; Host</a>
+        <a href="#vision" class="toc-link">5. Multimodal Vision AI</a>
+        <a href="#controller" class="toc-link">6. Remote &amp; Motion Studio</a>
+      </aside>
+
+      <div>
+        <!-- 1. RECEPTIONIST -->
+        <article id="receptionist" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>1. Smart Receptionist (Concierge Mode)</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Designed for office lobbies, hospital welcome desks, school entrances, and corporate booths.</p>
+            </div>
+            <span class="ws-tag">ReceptionistFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>Entrance Camera &amp; 5-Second Anti-Repeat</strong>
+                  <p>Automatically detects approaching visitors, executes your greeting gesture (<code>namaste</code>, <code>handshake</code>, <code>bow</code>, or <code>wave</code>), and speaks in the active language. A 5-second departure timer prevents re-greeting the same person during brief frame flickers.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>4 Quick Concierge Buttons</strong>
+                  <p><code>WELCOME GREETING</code> replays your welcome intro; <code>BUILDING DIRECTORY</code> explains floors and rooms; <code>CHECK-IN VISITOR</code> opens guest logging; <code>OFFER SEAT / WATER</code> extends hospitality.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Receptionist Settings &amp; Talking Arm Toggle</strong>
+                  <p>Tap the top-right gear icon to customize Org Name, Directory Knowledge, Auto-Greet, Check-In Logbook, and toggle <strong>Talking Arm Movement</strong> OFF if you prefer still front-desk posture.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">4</div>
+                <div>
+                  <strong>Visitor Check-In Logbook</strong>
+                  <p>Tap the logbook icon in the top bar to review timestamped visitor entries and visit purposes, or clear logs cleanly.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <div class="shot-card">
+                <img src="assets/screenshots/02_receptionist.png" alt="Smart Receptionist Screen" data-caption="Smart Receptionist — Entrance Camera, Transcript &amp; Concierge Buttons" />
+                <div class="shot-caption"><span>Receptionist Main View</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+              <div class="grid-2" style="gap:12px;margin-top:12px;">
+                <div class="shot-card">
+                  <img src="assets/screenshots/02b_receptionist_settings.png" alt="Receptionist Settings Dialog" data-caption="Receptionist Settings — Org Knowledge, Auto Greet &amp; Talking Arm Toggle" />
+                  <div class="shot-caption"><span>Settings Modal</span><span class="zoom-pill">Zoom</span></div>
+                </div>
+                <div class="shot-card">
+                  <img src="assets/screenshots/02c_receptionist_logbook.png" alt="Visitor Logbook Dialog" data-caption="Visitor Check-In Logbook" />
+                  <div class="shot-caption"><span>Visitor Logbook</span><span class="zoom-pill">Zoom</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. AI TEACHER & LMS -->
+        <article id="teacher" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>2. AI Teacher &amp; LMS Classroom</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Interactive curriculum player that reads PDF textbooks, highlights diagrams, asks Roll Call questions, and answers doubts.</p>
+            </div>
+            <span class="ws-tag">ClassSessionSelectionFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>Filter by Class &amp; Subject or Import PDF</strong>
+                  <p>Choose Class Level and Subject Area at the top, or tap <code>IMPORT PDF</code> / <code>SCAN STORAGE</code> to add custom school chapters.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Prepare Lesson in Any Enabled Language</strong>
+                  <p>Tap <code>PREPARE</code> / <code>RE-PREPARE</code> on a module to select any active language from Settings (e.g., English, Malayalam, Hindi, Kannada, Tamil) plus optional teacher focus notes. STEM lessons keep technical keywords crisp in English while explaining naturally in the chosen language.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Live Class, Roll Call &amp; Doubt Solving</strong>
+                  <p>Tap <code>START CLASS</code> to play synchronized PDF zoom-and-pan lectures, periodic Roll Call student checks, and tap-to-ask doubt solving grounded in textbook vector search.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <div class="shot-card">
+                <img src="assets/screenshots/03_teacher_lms.png" alt="AI Teacher and LMS Screen" data-caption="ZOVA Teacher &amp; LMS — Class Level, Subject Area, Import PDF &amp; Start Class" />
+                <div class="shot-caption"><span>LMS Module Launcher</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+              <div class="shot-card" style="margin-top:12px;">
+                <img src="assets/screenshots/03b_teacher_prepare_dialog.png" alt="Prepare AI Teacher Lesson Dialog" data-caption="Prepare AI Teacher Lesson — Select Teaching Language &amp; Teacher Notes" />
+                <div class="shot-caption"><span>Prepare Lesson &amp; Language Picker</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. AI COMPANION -->
+        <article id="companion" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>3. AI Companion (Voice &amp; Chat)</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Open-ended conversational assistant with sentence-level streaming speech, language tabs, and acoustic noise gating.</p>
+            </div>
+            <span class="ws-tag">ChatFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>Instant Language Pills &amp; Continuous Listening</strong>
+                  <p>Switch active conversation language along the top row. Once woken via <code>"Hey Zova"</code> (or inside Companion tab), speak naturally or type in the bottom field.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Mic Sensitivity &amp; Vertical Volume Bar</strong>
+                  <p>Slide <strong>Mic Sensitivity</strong> left (<em>Very High — quiet room</em>) in classrooms, or right towards noisy expo settings in crowded halls so background chatter doesn't trigger speech recognition.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Media Bar: Mute, Clear, Screensaver, Stop</strong>
+                  <p>Use the 4 centered controls above the text input to mute AI speech, wipe conversation memory, launch the standby screensaver, or immediately halt speech and gestures.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="shot-card">
+              <img src="assets/screenshots/04_companion_chat.png" alt="AI Companion Screen" data-caption="ZOVA Neural Companion — Language Tabs, Mic Sensitivity, Volume Slider &amp; Chat HUD" />
+              <div class="shot-caption"><span>AI Companion Chat Workspace</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. EVENT HELPER -->
+        <article id="event" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>4. Event Helper &amp; Stage Host</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Master-of-Ceremonies assistant for stage inaugurations, annual days, expos, and VIP auditorium welcomes.</p>
+            </div>
+            <span class="ws-tag">EventHelperFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>6 One-Tap Stage Host Commands</strong>
+                  <p>Trigger instant announcements along the bottom deck: <code>WELCOME &amp; NAMASTE</code>, <code>KEYNOTE DIGNITARIES</code>, <code>EVENT TIMELINE</code>, <code>STAGE DANCE</code>, <code>STAGE ANNOUNCEMENT</code>, and <code>COMPLIMENT &amp; MOTIVATE</code>.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Audience Vision Compliments &amp; Q&amp;A</strong>
+                  <p>Tap <code>TAP TO ASK</code> to let guests question ZOVA about your event schedule in the active language. Enable the 5-second camera compliment trigger in Event Settings.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Event Host &amp; Stage Settings</strong>
+                  <p>Tap the top-right gear button to configure Event Title, Chief Guest names, Timeline script, Welcome Message, and Greeting Emote.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <div class="shot-card">
+                <img src="assets/screenshots/05_event_helper.png" alt="Event Helper Stage Host" data-caption="ZOVA Stage Host — Live Camera, Prompter &amp; 6 One-Tap Stage Buttons" />
+                <div class="shot-caption"><span>Stage Host Console</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+              <div class="shot-card" style="margin-top:12px;">
+                <img src="assets/screenshots/05b_event_settings.png" alt="Event Host Settings" data-caption="Event Host &amp; Stage Settings Modal" />
+                <div class="shot-caption"><span>Event Stage Settings</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. VISION AI -->
+        <article id="vision" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>5. Multimodal Vision AI</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Full-screen real-time visual reasoning combining ML Kit face/emotion detection and Multimodal VLM scene understanding.</p>
+            </div>
+            <span class="ws-tag">VisionFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>4 One-Tap Visual Prompt Chips</strong>
+                  <p>Hold up any object, textbook, or badge and tap <code>IN-HAND OBJECT</code>, <code>HOW DO I LOOK?</code>, <code>DESCRIBE SCENE</code>, or <code>READ TEXT &amp; SIGNS</code> for instant spoken answers in the selected language.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Snap &amp; Analyze or Ask Anything</strong>
+                  <p>Tap top-right <code>SNAP &amp; ANALYZE</code> to inspect the whole frame, or speak/type custom visual questions at the bottom bar.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="shot-card">
+              <img src="assets/screenshots/06_vision_ai.png" alt="Multimodal Vision AI Screen" data-caption="ZOVA Vision AI — Full-Screen Camera, Snap &amp; Analyze &amp; Instant Query Chips" />
+              <div class="shot-caption"><span>Multimodal Vision AI View</span><span class="zoom-pill">Zoom</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. CONTROLLER & MOTION STUDIO -->
+        <article id="controller" class="workspace-article">
+          <div class="ws-header">
+            <div>
+              <h2>6. Remote Controller &amp; Motion Studio</h2>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">Manual robot posture control, Handshake/Namaste teaching, custom choreography recording, and music sync.</p>
+            </div>
+            <span class="ws-tag">ControllerFragment</span>
+          </div>
+
+          <div class="ws-body-grid">
+            <ul class="step-list">
+              <li>
+                <div class="step-idx">1</div>
+                <div>
+                  <strong>State Controls &amp; Built-In Gestures</strong>
+                  <p>Top row executes <code>HOME &amp; RELAX</code>, <code>RELEASE TORQUE</code>, and <code>HOLD POSITION</code>. Below that, trigger <code>PLAY HANDSHAKE</code> (5s compliant hold) or <code>PLAY NAMASTE</code>, or re-teach their exact arm heights.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">2</div>
+                <div>
+                  <strong>Action Recorder (Physical Teach Mode)</strong>
+                  <p>Enter an action name (such as <code>wave_hand</code> or <code>punjabi_dance</code>), tap <code>START RECORDING</code>, move the robot arms smoothly by hand, and stop to save. Saved action names automatically become triggerable by AI voice chat.</p>
+                </div>
+              </li>
+              <li>
+                <div class="step-idx">3</div>
+                <div>
+                  <strong>Custom Actions &amp; Song Library</strong>
+                  <p>Scroll down to play, toggle <code>LOOP</code>, rename, link MP3 audio, or delete custom sequences. Notice the header also displays your Wi-Fi Remote Web Console URL (e.g. <code>http://192.168.100.8:8080</code>).</p>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <div class="shot-card">
+                <img src="assets/screenshots/07_controller_main.png" alt="Command Hub Main View" data-caption="Command Hub — Remote Server URL, State Controls, Built-In Gestures &amp; Action Recorder" />
+                <div class="shot-caption"><span>Command Hub &amp; Action Recorder</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+              <div class="shot-card" style="margin-top:12px;">
+                <img src="assets/screenshots/07b_controller_motion.png" alt="Custom Actions Library" data-caption="Custom Actions Library — Play, Loop, Rename &amp; Audio Sync Controls" />
+                <div class="shot-caption"><span>Recorded Actions &amp; Dance Library</span><span class="zoom-pill">Zoom</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>STEM-Xpert • Techgenius Robotics and Technology Ventures LLP</strong> — ZOVA OPTIMUS™ Workspaces Guide</div>
+      <div style="display:flex;gap:14px;">
+        <a href="index.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">← Back to Overview</a>
+        <a href="settings.html" style="text-decoration:none;color:var(--brand-blue);font-weight:600;">Next: Settings &amp; Engineer Mode →</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Expanded View" />
+    <div class="lightbox-bar">
+      <button class="btn-secondary" id="lbPrev" type="button" style="padding:6px 12px;font-size:0.8rem;">← Prev</button>
+      <span id="lightboxCaption">Screen</span>
+      <button class="btn-secondary" id="lbNext" type="button" style="padding:6px 12px;font-size:0.8rem;">Next →</button>
+    </div>
+  </div>
+
+  <div class="search-modal" id="searchModal">
+    <div class="search-box">
+      <div class="search-input-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search modes, settings, hardware specs, FAQ..." autocomplete="off" />
+        <button class="btn-secondary" id="closeSearchBtn" type="button" style="padding:4px 10px;font-size:0.75rem;">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
