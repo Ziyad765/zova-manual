@@ -11,9 +11,3 @@ Static documentation site and printable shipping PDF manual for **ZOVA OPTIMUS�
 - `print-manual.html` — 8-Page A4 Printable Hardcopy Booklet
 - `ZOVA_OPTIMUS_Shipping_Manual.pdf` — Ready-to-Print A4 Shipping PDF Manual
 - `assets/` — Real Robot Cutouts, Tablet Screenshots & API Guide Media
-
-## Deploy on Vercel via GitHub
-1. Create a new repository on GitHub and upload the contents of this `zova website` folder to its root.
-2. In **Vercel Dashboard**, click **Add New Project** and import your GitHub repository.
-3. Keep **Framework Preset: Other** and **Root Directory / Output Directory: `.`** (no build command needed), then click **Deploy**.
-4. Share your live Vercel URL with your team — the downloadable PDF will also be live at `<your-vercel-url>/ZOVA_OPTIMUS_Shipping_Manual.pdf`.
